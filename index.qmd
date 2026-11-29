@@ -240,6 +240,32 @@ Hosts can defer MCP tool schemas and load them on demand: see Anthropic's [tool 
 There are three common entry points: an HTTP API, a command-line interface, and a Model Context Protocol server. Build the product capability once, then expose the interfaces that fit your users' agents.
 :::
 
+## Why not just the API?
+
+An agent *can* call raw HTTP, but every call costs it work and tokens.
+
+| Task | Raw API: the agent must… | CLI or MCP: the wrapper… |
+|------|--------------------------|--------------------------|
+| **Discover** | Read a large OpenAPI spec | Answers `--help` or lists tools on demand |
+| **Authenticate** | Manage tokens, headers, OAuth flows | Logs in once (`gh auth login`, host OAuth) |
+| **Call** | Build URLs, paginate, retry | Runs one command or tool call |
+| **Read results** | Wade through full JSON payloads | Returns only the fields it needs |
+| **Stay safe** | Hit any endpoint, including writes | Exposes scoped, confirmable actions |
+
+: {tbl-colwidths="[18,41,41]"}
+
+::: {.callout-big}
+The API is the **foundation**. CLI and MCP make it **cheap and safe** for an agent to use.
+:::
+
+::: {.source}
+Sources: Anthropic, [Writing effective tools for AI agents](https://www.anthropic.com/engineering/writing-tools-for-agents); Cloudflare, [Code Mode MCP](https://blog.cloudflare.com/code-mode-mcp/); Speakeasy, [Making your CLI agent-friendly](https://www.speakeasy.com/blog/engineering-agent-friendly-cli)
+:::
+
+::: {.notes}
+Agents can call an HTTP API directly, but they must first learn its shape, handle authentication, assemble requests, page through results, and read verbose responses, all inside a limited context window. A CLI or an MCP server packages that work into a few task-shaped actions with sensible defaults, compact output, and guardrails around risky operations. The API remains the source of truth; the wrappers make it practical for agents.
+:::
+
 ## A minimal agent-friendly CLI
 
 ::: {.panel-tabset}
@@ -355,7 +381,7 @@ $ todo delete 1 --yes
 ::::
 
 ::: {.callout-big}
-Each error tells the agent **what went wrong** and **what to try next**.
+Each error says **what went wrong** and **what to try next**.
 :::
 
 ::: {.notes}
@@ -711,24 +737,6 @@ The numbers compare what the tool definitions cost in context, not total task to
 Choosing a protocol does not fix a confusing interface. Fifty poorly named tools can be as difficult to use as an inconsistent CLI. Focused actions, clear parameters, validation, and useful error messages matter whichever interface you choose.
 :::
 
-## Who does this well?
-
-| Company | CLI | MCP server |
-|---------|-----|------------|
-| **GitHub** | [`gh`](https://cli.github.com/) | [GitHub MCP Server](https://github.com/github/github-mcp-server), local and remote |
-| **Microsoft Azure** | [`az`](https://learn.microsoft.com/en-us/cli/azure/) | [Azure MCP Server](https://github.com/microsoft/mcp) |
-| **Stripe** | [`stripe` CLI](https://docs.stripe.com/stripe-cli) | Remote MCP at `mcp.stripe.com` |
-| **Cloudflare** | [`wrangler`](https://developers.cloudflare.com/workers/wrangler/) | [Code Mode MCP](https://blog.cloudflare.com/code-mode-mcp/) for the whole API |
-| **Vercel** | [`vercel` CLI](https://vercel.com/docs/cli) | Remote MCP at `mcp.vercel.com` |
-
-::: {.callout-big}
-These vendors' users span terminals and chat apps, so they ship both interfaces. Choose yours from **your users' workflows**.
-:::
-
-::: {.notes}
-GitHub, Azure, Stripe, Cloudflare, and Vercel provide CLI and MCP examples. Choose the interface that fits how your users' agents run.
-:::
-
 # Make software packages agent-ready {background-color="#FFD600"}
 
 ::: {.tag}
@@ -995,14 +1003,76 @@ Many websites assume a person is using a browser that executes JavaScript. A tex
 
 ## Who are the machine visitors?
 
-![](media/machine-visitors-infographic-wide.webp){.shot width="700" height="394" fig-alt="Infographic showing four machine visitors: search crawlers (Googlebot, OAI-SearchBot, Claude-SearchBot) index search pages continuously; training crawlers (GPTBot, ClaudeBot, CCBot) collect model-training content periodically; user-directed fetchers (ChatGPT-User, Claude-User, Perplexity-User) answer one person's question on demand; browser agents (Claude-Agent or a standard Chrome user agent) click and type for a user on demand."}
+::::: {.grid-2}
+
+:::: {.card .yellow .visitor-card .tilt-l}
+<span class="deck-icon deck-icon-solid-magnifying-glass" aria-hidden="true"></span>
+
+::: {}
+::: {.card-title}
+Search crawler
+:::
+
+- **Examples:** `Googlebot`, `OAI-SearchBot`, `Claude-SearchBot`
+- **Purpose:** index pages for search results
+- **Timing:** continuously
+:::
+
+::::
+
+:::: {.card .green .visitor-card .tilt-r}
+<span class="deck-icon deck-icon-solid-file-lines" aria-hidden="true"></span>
+
+::: {}
+::: {.card-title}
+Training crawler
+:::
+
+- **Examples:** `GPTBot`, `ClaudeBot`, `CCBot`
+- **Purpose:** collect content for model training
+- **Timing:** periodically
+:::
+
+::::
+
+:::: {.card .amber .visitor-card .tilt-r}
+<span class="deck-icon deck-icon-solid-comment-dots" aria-hidden="true"></span>
+
+::: {}
+::: {.card-title}
+User-directed fetcher
+:::
+
+- **Examples:** `ChatGPT-User`, `Claude-User`, `Perplexity-User`
+- **Purpose:** answer one person's question now
+- **Timing:** on demand
+:::
+
+::::
+
+:::: {.card .pink .visitor-card .tilt-l}
+<span class="deck-icon deck-icon-solid-arrow-pointer" aria-hidden="true"></span>
+
+::: {}
+::: {.card-title}
+Browser agent
+:::
+
+- **Examples:** `Claude-Agent` or a standard Chrome user agent
+- **Purpose:** click and type on a user's behalf
+- **Timing:** on demand
+:::
+
+::::
+
+:::::
 
 ::: {.source}
 Sources: [OpenAI bots](https://developers.openai.com/api/docs/bots), [Anthropic crawlers](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Claude hosted browsers](https://support.claude.com/en/articles/18234133-how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s-behalf), and [Google crawlers](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers). `Google-Extended` is a training control token, not a crawler.
 :::
 
 ::: {.callout-big}
-Each group can be **allowed or refused separately**. That choice is yours.
+**Allow or refuse** each group separately.
 :::
 
 ::: {.notes}
