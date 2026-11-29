@@ -258,6 +258,10 @@ An agent *can* call raw HTTP, but every call costs it work and tokens.
 The API is the **foundation**. CLI and MCP make it **cheap and safe** for an agent to use.
 :::
 
+::: {.source}
+Sources: Anthropic, [Writing effective tools for AI agents](https://www.anthropic.com/engineering/writing-tools-for-agents); Cloudflare, [Code Mode MCP](https://blog.cloudflare.com/code-mode-mcp/); Speakeasy, [Making your CLI agent-friendly](https://www.speakeasy.com/blog/engineering-agent-friendly-cli)
+:::
+
 ::: {.notes}
 Agents can call an HTTP API directly, but they must first learn its shape, handle authentication, assemble requests, page through results, and read verbose responses, all inside a limited context window. A CLI or an MCP server packages that work into a few task-shaped actions with sensible defaults, compact output, and guardrails around risky operations. The API remains the source of truth; the wrappers make it practical for agents.
 :::
