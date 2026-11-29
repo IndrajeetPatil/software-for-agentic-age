@@ -16,28 +16,6 @@ Text (verbatim): top row "Human"; "GUI" with subtitle "buttons, forms, pages"; "
 Constraints: preserve all six forward connections, exactly seven nodes, all text exact and large enough for a presentation. No extra captions, icons, row labels, source, watermark or frame. Leave only modest outer margins. Entire diagram in frame.
 ```
 
-## Slide: `machine-visitors-infographic-wide.webp`
-
-Generated with the built-in image generation tool on 28 November 2026, then converted to WebP with `cwebp -q 92`.
-
-```text
-Use case: infographic-diagram
-Asset type: wide infographic for a Quarto RevealJS presentation slide
-Primary request: A well-labelled illustration that replaces a table about four kinds of machine visitors to websites. Preserve all four categories, example user-agent names, purposes, and timing.
-Scene/backdrop: Flat warm paper #FAFAF5.
-Subject: Four sections in a 2-by-2 arrangement:
-1. SEARCH CRAWLER. Examples: Googlebot, OAI-SearchBot, Claude-SearchBot. Purpose: Index pages for search results. Timing: Continuously.
-2. TRAINING CRAWLER. Examples: GPTBot, ClaudeBot, CCBot. Purpose: Collect content for model training. Timing: Periodically.
-3. USER-DIRECTED FETCHER. Examples: ChatGPT-User, Claude-User, Perplexity-User. Purpose: Answer one person's question now. Timing: On demand.
-4. BROWSER AGENT. Examples: Claude-Agent, standard Chrome user agent. Purpose: Click and type on a user's behalf. Timing: On demand.
-Style/medium: Editorial infographic in the presentation's neo-brutalist print style: Space Grotesk-like bold sans-serif headings, readable mono-like metadata, heavy black outlines, hard offset black shadows, simple line pictograms, and flat fills.
-Composition/framing: Extra-wide 16:9 landscape. Each section uses a small pictogram at left and clearly aligned text to its right. Keep the full composition low in height so it fits below a slide title and above a short source line and takeaway. Text should occupy most of each panel's width and remain large and readable.
-Color palette: Paper #FAFAF5, ink #0A0A0A, grey #4B5563, yellow #FFD600, green #00C853, amber #F59E0B, blue #2563EB, and pink #FF4081. Give each section a distinct flat accent fill and neutral ink outlines.
-Text (verbatim): Use the four labels, example lists, purpose, and timing exactly as specified above. Write field labels as Examples, Purpose, and Timing. No extra copy.
-Constraints: Keep the four types distinct. All text must fit inside its own panel without touching borders or shadows. Large readable type, clean punctuation, exact names, sufficient padding.
-Avoid: 4:3 or square layout, overlaps, tiny text, company logos, gradients, glows, soft shadows, photorealism, UI mockups, extra text, and watermarks.
-```
-
 ## Slide: `three-ways-in.webp`
 
 Generated with the built-in image generation tool on 28 November 2026, then converted to WebP with `cwebp -q 90 -m 6`.
