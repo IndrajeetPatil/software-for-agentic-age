@@ -884,7 +884,7 @@ You can use uv to install Python ...
 ::::
 
 ::: {.card .yellow .tilt-l}
-The [`llmstxt` plugin](https://github.com/pawamoy/mkdocs-llmstxt) for [MkDocs](https://www.mkdocs.org/) writes these files on every build. [Zensical](https://zensical.org/) has it built in since 0.0.67.
+[Zensical](https://zensical.org/) and [MkDocs](https://www.mkdocs.org/) both support the [`llmstxt` plugin](https://github.com/pawamoy/mkdocs-llmstxt), which writes these files on every build.
 :::
 
 ::: {.source}
@@ -965,7 +965,7 @@ Part 3 · The agentic web
 Now let’s turn from operating products to reading websites. An agent needs to discover a page, obtain its content, and understand what it can trust.
 :::
 
-## The web was built for people with browsers
+## The web was built for people
 
 :::: {.columns .align-middle}
 
@@ -981,12 +981,16 @@ The first web server, CERN. Photo: [Coolcaesar](https://commons.wikimedia.org/wi
 
 ::: {.column width="52%"}
 
-::: {.card .pink .tilt-r}
-Pages assume a **browser that runs JavaScript** before the content appears.
+::: {.card .cream .tilt-l}
+For decades, pages were made for **people**: eyes, a mouse, and a browser.
 :::
 
-::: {.card .cream}
-A fetch-only agent reads only the **first HTML response**, which may be an empty app shell.
+::: {.card .pink .tilt-r}
+Now **agents** visit too: they fetch, parse, and click on someone's behalf.
+:::
+
+::: {.card .yellow}
+What served people **still serves agents**. They just need a little extra.
 :::
 
 :::
@@ -994,11 +998,11 @@ A fetch-only agent reads only the **first HTML response**, which may be an empty
 ::::
 
 ::: {.source}
-Source: Vercel, [Make your site readable by AI agents](https://vercel.com/kb/guide/make-your-site-readable-by-ai-agents)
+Sources: Vercel, [Make your site readable by AI agents](https://vercel.com/kb/guide/make-your-site-readable-by-ai-agents); Google, [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)
 :::
 
 ::: {.notes}
-Many websites assume a person is using a browser that executes JavaScript. A text fetcher may receive only the initial HTML, before the useful content appears. If that response contains an empty application shell, the fetcher has little to work with.
+The web was built for people. Since the first web server at CERN, pages have been designed for someone looking at a screen, using a mouse, in a browser that runs JavaScript. Today, software agents visit the same pages, fetching, parsing, and clicking on a person's behalf. The good news is that everything that made a site work well for people still matters for agents. Agents need a few extra things on top.
 :::
 
 ## Who are the machine visitors?
@@ -1079,7 +1083,109 @@ Sources: [OpenAI bots](https://developers.openai.com/api/docs/bots), [Anthropic 
 Machine visitors have different purposes. Search crawlers index pages, training scrapers collect material, user-directed fetchers retrieve a particular resource, and browser agents perform interactions. Distinguishing these visitors helps a site owner decide what to support and what to restrict.
 :::
 
-## Participation is a choice
+## Same foundations, plus extras
+
+::: {.ladder}
+
+::: {.step .s0}
+[LEVEL 0]{.lvl}
+[Foundations]{.name}
+Semantic, accessible, fast HTML over HTTPS
+:::
+
+::: {.step .s1}
+[LEVEL 1]{.lvl}
+[Discoverable]{.name}
+`robots.txt` stance, sitemap, content signals
+:::
+
+::: {.step .s2}
+[LEVEL 2]{.lvl}
+[Readable]{.name}
+Server-rendered HTML, Markdown, `llms.txt`
+:::
+
+::: {.step .s3}
+[LEVEL 3]{.lvl}
+[Trustworthy]{.name}
+Structured data, trust pages, honest status codes
+:::
+
+::: {.step .s4}
+[LEVEL 4]{.lvl}
+[Operable]{.name}
+API catalogue, OAuth, MCP, WebMCP
+:::
+
+:::
+
+::: {.callout-big}
+Levels 0–1: what you **already do for people**. Levels 2–4: the **agent extras**. **Personal sites can stop at level 3.**
+:::
+
+::: {.notes}
+Think of agent readiness as a ladder with five levels. Levels zero and one are not new: a fast, accessible, semantic site that search engines can find already serves agents well. Levels two to four are the extras: content that is readable without a browser, signals that earn trust, and interfaces that let agents act. Each level builds on the one below, and you only need to climb as high as your site requires. A personal site, where visitors cannot do anything, can stop at level three.
+:::
+
+## Level 0: what helps people helps agents
+
+::: {.grid-2}
+
+::: {.card .red}
+::: {.card-title}
+❌ Looks like a button
+:::
+
+```{.html}
+<div class="btn" onclick="buy()">
+  <img src="cart.svg">
+</div>
+```
+
+The agent sees an **unnamed** element.
+:::
+
+::: {.card .green}
+::: {.card-title}
+✅ Is a button
+:::
+
+```{.html}
+<button type="submit">
+  Add to cart
+</button>
+```
+
+The agent sees a **named button**.
+:::
+
+:::
+
+::: {.grid-2}
+
+::: {.card .cream}
+> "All existing SEO fundamentals continue to be worthwhile."
+
+Google Search Central
+:::
+
+::: {.card .cream}
+> "Agents review the accessibility tree to identify interactive elements."
+
+Chrome Lighthouse docs
+:::
+
+:::
+
+::: {.source}
+Sources: [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features), [Chrome: accessibility for agents](https://developer.chrome.com/docs/lighthouse/agentic-browsing/accessibility-for-agents)
+:::
+
+::: {.notes}
+Level zero is the foundation you already build for people. A screen reader and a browser agent both read the accessibility tree, so a real button with a visible label is understandable to both, while a clickable div with an icon is a mystery. The same goes for search basics, performance, and HTTPS. Google says all existing SEO fundamentals remain worthwhile, and Chrome's Lighthouse documentation notes that agents use the accessibility tree to find interactive elements.
+:::
+
+## Level 1: choose who may find you
 
 ::: {.grid-3}
 
@@ -1132,7 +1238,7 @@ Content-Signal: search=yes,
 :::
 
 ::: {.callout-big}
-Not taking part is **completely legitimate**. Pick deliberately, then make the signals match.
+Not taking part is **completely legitimate**. Pick deliberately, and list the pages you *do* want found in `sitemap.xml`.
 :::
 
 ::: {.source}
@@ -1140,97 +1246,7 @@ Not taking part is **completely legitimate**. Pick deliberately, then make the s
 :::
 
 ::: {.notes}
-Participation is a choice for the site owner. Robots files and Content Signals can communicate preferences about machine access and reuse. A crawler follows only the group that names it most specifically, so named training bots ignore the general rules and see only their refusal. These files express a policy; they do not, by themselves, enforce access restrictions against every visitor.
-:::
-
-## The old rules still apply
-
-::: {.pyramid}
-
-::: {.layer .l4}
-Agent extras: `llms.txt`, Markdown, MCP
-:::
-
-::: {.layer .l3}
-Structured data and metadata
-:::
-
-::: {.layer .l2}
-SEO: crawlable, titled, described, in a sitemap
-:::
-
-::: {.layer .l1}
-Fast, accessible, semantic HTML over HTTPS
-:::
-
-:::
-
-::: {.grid-2}
-
-::: {.card .cream}
-> "All existing SEO fundamentals continue to be worthwhile."
-
-Google Search Central
-:::
-
-::: {.card .cream}
-> "Agents review the accessibility tree to identify interactive elements."
-
-Chrome Lighthouse docs
-:::
-
-:::
-
-::: {.source}
-Sources: [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features), [Chrome: accessibility for agents](https://developer.chrome.com/docs/lighthouse/agentic-browsing/accessibility-for-agents)
-:::
-
-::: {.notes}
-Many familiar web practices help agents too. Semantic HTML exposes meaning, server-rendered content makes the first response useful, and accessible controls make interactions easier to understand. Agent readiness starts with a well-built website.
-:::
-
-## A ladder, not a checklist
-
-::: {.ladder}
-
-::: {.step .s0}
-[LEVEL 0]{.lvl}
-[Foundations]{.name}
-SEO, accessibility, performance, HTTPS
-:::
-
-::: {.step .s1}
-[LEVEL 1]{.lvl}
-[Discoverable]{.name}
-`robots.txt` stance, sitemap, content signals
-:::
-
-::: {.step .s2}
-[LEVEL 2]{.lvl}
-[Readable]{.name}
-Server-rendered HTML, Markdown, `llms.txt`
-:::
-
-::: {.step .s3}
-[LEVEL 3]{.lvl}
-[Trustworthy]{.name}
-Structured data, trust pages, honest status codes
-:::
-
-::: {.step .s4}
-[LEVEL 4]{.lvl}
-[Operable]{.name}
-API catalogue, OAuth, MCP, WebMCP
-:::
-
-:::
-
-::: {.callout-big}
-Climb only as high as your site needs. **Personal sites can stop at level 3.**
-:::
-
-::: {.notes}
-The maturity ladder has four levels. A site can be discoverable, readable, trustworthy, and operable. Each level builds on the previous one, so a site should address its basic content and metadata before adding complex transactional tools.
+Level one is about being discoverable, and the tools are the ones search engines already use: robots.txt and the sitemap. What is new is the list of visitors, so participation becomes a deliberate choice. Robots files and Content Signals can communicate preferences about machine access and reuse. A crawler follows only the group that names it most specifically, so named training bots ignore the general rules and see only their refusal. These files express a policy; they do not, by themselves, enforce access restrictions against every visitor.
 :::
 
 ## Level 2: put content in the HTML
@@ -1272,12 +1288,13 @@ The answer is in the **first response**.
 :::
 
 ```{.bash filename="terminal"}
-# What does an agent see? Expect a 200 and the prices in the HTML.
-curl -iL -A 'Claude-User/1.0' https://vercel.com/pricing
+$ curl -sL -A 'Claude-User/1.0' https://vercel.com/pricing \
+    | grep -oF 'Pro plans have a $20 included credit'
+Pro plans have a $20 included credit
 ```
 
 ::: {.source}
-Source: Vercel, [Make your site readable by AI agents](https://vercel.com/kb/guide/make-your-site-readable-by-ai-agents)
+Source: Vercel, [Make your site readable by AI agents](https://vercel.com/kb/guide/make-your-site-readable-by-ai-agents). Output checked with [curl](https://curl.se/) on 30 Nov 2026.
 :::
 
 ::: {.notes}
@@ -1287,17 +1304,18 @@ A readable page returns its actual content in the initial HTML. A successful res
 ## Level 2: serve Markdown to agents
 
 ```{.bash filename="terminal"}
-$ curl -sI -H 'Accept: text/markdown' \
-    https://vercel.com/blog/making-agent-friendly-pages-with-content-negotiation
-content-type: text/markdown; charset=utf-8
-vary: Accept
+$ curl -sL -A 'Claude-User/1.0' https://vercel.com/pricing \
+    -H 'Accept: text/markdown' | head -3
+# Vercel Pricing
+
+Choose a Vercel plan and compare features and usage pricing.
 ```
 
 ::: {.grid-2}
 
 ::: {.card .yellow .stat .tilt-l}
-<span class="num">645 → 7 KB</span>
-<span class="label">Vercel blog post, HTML vs Markdown</span>
+<span class="num">1,263 → 28 KB</span>
+<span class="label">Vercel pricing page, HTML vs Markdown</span>
 :::
 
 ::: {.card .green .stat .tilt-r}
@@ -1308,11 +1326,11 @@ vary: Accept
 :::
 
 ::: {.callout-big}
-Can't negotiate? Publish `.md` mirrors and link them with `<link rel="alternate" type="text/markdown">`.
+Host can't do content negotiation? Publish `.md` mirrors and link them with `<link rel="alternate" type="text/markdown">`.
 :::
 
 ::: {.source}
-Measured with [curl](https://curl.se/) on 7 Oct 2026. See Vercel, [content negotiation](https://vercel.com/blog/making-agent-friendly-pages-with-content-negotiation), and Cloudflare, [Markdown for Agents](https://blog.cloudflare.com/markdown-for-agents/).
+Measured with [curl](https://curl.se/): Vercel on 30 Nov 2026, Cloudflare on 7 Oct 2026. See Vercel, [content negotiation](https://vercel.com/blog/making-agent-friendly-pages-with-content-negotiation), and Cloudflare, [Markdown for Agents](https://blog.cloudflare.com/markdown-for-agents/).
 :::
 
 ::: {.notes}
@@ -1520,16 +1538,12 @@ registerTools(agent, {
 
 ::::
 
-::: {.callout-big}
-Not the only route: hand-written `registerTool`, `toolname` forms, or hooks like [react-webmcp](https://github.com/tech-sumit/react-webmcp).
-:::
-
 ::: {.source}
 `allow` refuses steps you marked as needing a person. Sources: [ui-sdk: Built for Agents](https://ui-sdk.dev/docs/agents); [WebMCP explainer](https://github.com/webmachinelearning/webmcp)
 :::
 
 ::: {.notes}
-Instead of writing one tool per task, a component library can describe itself. ui-sdk is an unstyled component library from Vercel Labs. Its components set the right roles, names, and states, so any agent reading the accessibility tree understands them. It also has an agent bridge: a snapshot of every component with its state and actions, and an act call that changes them through the component's own API. One call registers those tools with the browser through WebMCP. It is not the only way to reach WebMCP. You can register tools by hand, annotate forms, or use hook libraries. The difference is that ui-sdk derives generic tools from the components you already have.
+Instead of writing one tool per task, a component library can describe itself. ui-sdk is an unstyled component library from Vercel Labs. Its components set the right roles, names, and states, so any agent reading the accessibility tree understands them. It also has an agent bridge: a snapshot of every component with its state and actions, and an act call that changes them through the component's own API. One call registers those tools with the browser through WebMCP. Because ui-sdk derives generic tools from the components you already have, you do not write a tool for each task.
 :::
 
 ## Same journey, two builds
@@ -1679,11 +1693,11 @@ Scanners use different criteria ([Is Agentic's methodology](https://is-agentic.c
 Automated scanners can check a site's discovery, readability, and operability signals. The same site can score differently across scanners because they use different criteria and weights. Use the findings to identify real issues instead of chasing a perfect score.
 :::
 
-## From findings to a prompt
+## From findings to fixes
 
 :::: {.columns}
 
-::: {.column width="50%"}
+::: {.column width="32%"}
 
 ![](media/isitagentready-prompt.webp){.shot width="440" height="367" fig-alt="isitagentready.com dialog How to improve your score with instructions to paste into a coding agent"}
 
@@ -1693,7 +1707,7 @@ Automated scanners can check a site's discovery, readability, and operability si
 
 :::
 
-::: {.column width="50%"}
+::: {.column width="32%"}
 
 ![](media/is-agentic-prompt.webp){.shot width="360" height="373" fig-alt="is-agentic.com dialog asking What should the prompt cover with a list of failed checks to select"}
 
@@ -1703,47 +1717,37 @@ Automated scanners can check a site's discovery, readability, and operability si
 
 :::
 
+::: {.column width="36%"}
+
+::: {.code-sm}
+
+```{.bash filename="terminal"}
+# Scan from the terminal
+npx is-agentic example.com \
+  --json
+
+# Fail CI below your baseline
+npx @vercel/agent-readability \
+  audit https://example.com \
+  --min-score 80
+```
+
+:::
+
+:::
+
 ::::
 
 ::: {.callout-big}
-Both tools turn failures into **a prompt for your coding agent**. Review the diff like any other PR.
-:::
-
-::: {.notes}
-A scanner finding can become a focused engineering task. For example, a missing tag, a broken Markdown link, or an incorrect header can be described with an expected result and a way to verify it. The report provides evidence to evaluate, rather than instructions to accept uncritically.
-:::
-
-## Scan from the terminal and CI
-
-```{.bash filename="terminal"}
-# Vercel's Is Agentic scanner, from the command line
-npx is-agentic example.com --json
-
-# Or read a stored report over HTTP
-curl -s 'https://is-agentic.com/api/v1/report?url=example.com'
-
-# Catch regressions in CI: set the threshold from your own baseline
-npx @vercel/agent-readability audit https://example.com --min-score 80
-```
-
-::: {.grid-2}
-
-::: {.card .yellow .tilt-l}
-*Agentic Browsing* remains experimental (Chrome 150+). Lighthouse checks accessibility, layout stability, `llms.txt`, and ARD; WebMCP audits need the Origin Trial.
-:::
-
-::: {.card .green .tilt-r}
-The scanners **practise what they preach**: they offer CLIs, APIs, and MCP servers of their own.
-:::
-
+Turn failures into **a prompt for your coding agent**, then guard the fix in CI. Review the diff like any other PR.
 :::
 
 ::: {.source}
-Scores shift with methodology and certify nothing ([Is Agentic's limitations](https://is-agentic.com/methodology)). Sources: [Vercel KB](https://vercel.com/kb/guide/make-your-site-readable-by-ai-agents), [@vercel/agent-readability](https://www.npmjs.com/package/@vercel/agent-readability), [Lighthouse Agentic Browsing](https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring), and [Lighthouse 13.6 release notes](https://github.com/GoogleChrome/lighthouse/releases/tag/v13.6.0)
+Lighthouse also has an experimental *Agentic Browsing* category (Chrome 150+). Scores shift with methodology and certify nothing ([Is Agentic's limitations](https://is-agentic.com/methodology)). Sources: [Vercel KB](https://vercel.com/kb/guide/make-your-site-readable-by-ai-agents), [@vercel/agent-readability](https://www.npmjs.com/package/@vercel/agent-readability), [Lighthouse Agentic Browsing](https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring), and [Lighthouse 13.6 release notes](https://github.com/GoogleChrome/lighthouse/releases/tag/v13.6.0)
 :::
 
 ::: {.notes}
-A command-line scanner can also run in continuous integration. Establish a baseline for your own site, then use the checks to catch regressions. The threshold should reflect the site's purpose and the findings you have actually assessed.
+A scanner finding can become a focused engineering task. Both of these scanners turn failed checks into a prompt you can hand to a coding agent; review the resulting change like any other pull request, because the report is evidence to evaluate, not an instruction to accept uncritically. The same checks run from the command line, so you can add them to continuous integration. Establish a baseline for your own site, then fail the build when the score drops below it.
 :::
 
 # Wrapping up {background-color="#FFD600"}
@@ -1753,26 +1757,7 @@ Recap
 :::
 
 ::: {.notes}
-Let’s bring these ideas together into a practical starting point for a product or website.
-:::
-
-## Where to start
-
-| When | Product interfaces | Packages | Websites |
-|------|-------------------|----------|----------|
-| **This week** | Add `--json` and non-interactive flags; fix exit codes | Ship an on-demand skill for a common workflow | Decide your AI stance; update `robots.txt` and the sitemap |
-| **This month** | Headless auth with scoped tokens; add MCP if agents without a shell need it | Publish `llms.txt` and Markdown pages | Server-render key pages; add `llms.txt` and `.md` mirrors |
-| **This quarter** | Version output; keep schemas stable | Get indexed by Context7; test retrieval with real questions | Add structured data and trust pages |
-| **Always** | Keep writes safe and auditable | Keep examples and docs current | Keep SEO, accessibility, and performance healthy |
-
-: {tbl-colwidths="[14,28,28,30]"}
-
-::: {.callout-big}
-Test **real agent tasks** before and after: success, wrong actions, time, and tokens. Use scanner findings to diagnose.
-:::
-
-::: {.notes}
-Begin with readable core content and documentation. Publish useful discovery files, make command-line output easy to consume, and then try real tasks with an agent. Those attempts reveal problems that a checklist alone can miss.
+Let’s bring these ideas together into a few key takeaways.
 :::
 
 ## Key takeaways
@@ -1829,6 +1814,25 @@ Check out my other [slide decks](https://www.indrapatil.com/presentations/) on s
 
 ::: {.notes}
 Thank you for listening. I hope these examples help you make your products easier for agents and people to use. Questions and discussion are welcome.
+:::
+
+## Where to start {data-visibility="uncounted"}
+
+| When | Product interfaces | Packages | Websites |
+|------|-------------------|----------|----------|
+| **This week** | Add `--json` and non-interactive flags; fix exit codes | Ship an on-demand skill for a common workflow | Decide your AI stance; update `robots.txt` and the sitemap |
+| **This month** | Headless auth with scoped tokens; add MCP if agents without a shell need it | Publish `llms.txt` and Markdown pages | Server-render key pages; add `llms.txt` and `.md` mirrors |
+| **This quarter** | Version output; keep schemas stable | Get indexed by Context7; test retrieval with real questions | Add structured data and trust pages |
+| **Always** | Keep writes safe and auditable | Keep examples and docs current | Keep SEO, accessibility, and performance healthy |
+
+: {tbl-colwidths="[14,28,28,30]"}
+
+::: {.callout-big}
+Test **real agent tasks** before and after: success, wrong actions, time, and tokens. Use scanner findings to diagnose.
+:::
+
+::: {.notes}
+Begin with readable core content and documentation. Publish useful discovery files, make command-line output easy to consume, and then try real tasks with an agent. Those attempts reveal problems that a checklist alone can miss.
 :::
 
 ## Resources {data-visibility="uncounted"}

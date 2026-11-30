@@ -18,7 +18,7 @@ pull request.
   while `style.css` defines the neo-brutalist shapes (3px ink borders, hard
   offset shadows, and slightly tilted cards). Use the existing component
   classes (`.card`, `.grid-2|3|4`, `.callout-big`, `.tag`, `.sticker`, `.stat`,
-  `.ladder`, `.pyramid`, `.bars`, tilts `.tilt-l` / `.tilt-r`, and
+  `.ladder`, `.bars`, tilts `.tilt-l` / `.tilt-r`, and
   `.align-middle` on `.columns`) rather than inline styles, and avoid
   hard-coding colours in `index.qmd`. Spacing comes from the shared slide
   layout in `style.css` (`--gap-block`, `--gap-caption`, `--gutter`); do not
@@ -34,9 +34,10 @@ pull request.
   `.photo`. Raw HTML `<video>` files must be listed under `resources` in
   `_quarto.yml`, or they are not copied to the built site.
 - **Sources and credits.** Every factual claim has a `.source` div at the
-  bottom of its slide. Every third-party image has a `.credit` line under it
-  **and** a row on the "Image credits" slide; screenshots record the capture
-  date. Keep both in sync.
+  bottom of its slide; when you rewrite a slide's claims, keep a `.source`
+  that supports the new wording. Every third-party image has a `.credit`
+  line under it **and** a row on the "Image credits" slide; screenshots
+  record the capture date. Keep both in sync.
 - **Code blocks.** Always tag the language (`bash`, `python`, `json`,
   `markdown`, `html`). Files with no Pandoc grammar (`robots.txt`, HTTP
   headers) use `{.default}` for plain text. Add `filename="…"` for a labelled
