@@ -997,6 +997,10 @@ What served people **still serves agents**. They just need a little extra.
 
 ::::
 
+::: {.source}
+Sources: Vercel, [Make your site readable by AI agents](https://vercel.com/kb/guide/make-your-site-readable-by-ai-agents); Google, [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)
+:::
+
 ::: {.notes}
 The web was built for people. Since the first web server at CERN, pages have been designed for someone looking at a screen, using a mouse, in a browser that runs JavaScript. Today, software agents visit the same pages, fetching, parsing, and clicking on a person's behalf. The good news is that everything that made a site work well for people still matters for agents. Agents need a few extra things on top.
 :::

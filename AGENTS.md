@@ -34,9 +34,10 @@ pull request.
   `.photo`. Raw HTML `<video>` files must be listed under `resources` in
   `_quarto.yml`, or they are not copied to the built site.
 - **Sources and credits.** Every factual claim has a `.source` div at the
-  bottom of its slide. Every third-party image has a `.credit` line under it
-  **and** a row on the "Image credits" slide; screenshots record the capture
-  date. Keep both in sync.
+  bottom of its slide; when you rewrite a slide's claims, keep a `.source`
+  that supports the new wording. Every third-party image has a `.credit`
+  line under it **and** a row on the "Image credits" slide; screenshots
+  record the capture date. Keep both in sync.
 - **Code blocks.** Always tag the language (`bash`, `python`, `json`,
   `markdown`, `html`). Files with no Pandoc grammar (`robots.txt`, HTTP
   headers) use `{.default}` for plain text. Add `filename="…"` for a labelled
