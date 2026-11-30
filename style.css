@@ -727,42 +727,6 @@
   margin-top: 2em;
 }
 
-/* ---------- Pyramid ---------- */
-
-.pyramid {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.3em;
-  font-size: 0.7em;
-  font-weight: 700;
-  margin-bottom: 0.8em;
-}
-
-.pyramid .layer {
-  border: var(--border);
-  box-shadow: var(--shadow-sm);
-  text-align: center;
-  padding: 0.35em 0.6em;
-}
-
-.pyramid .l4 {
-  width: 40%;
-  background: var(--pink);
-}
-.pyramid .l3 {
-  width: 58%;
-  background: var(--amber);
-}
-.pyramid .l2 {
-  width: 76%;
-  background: var(--yellow);
-}
-.pyramid .l1 {
-  width: 94%;
-  background: var(--green);
-}
-
 .card blockquote {
   margin: 0 0 0.3em;
   padding: 0;
