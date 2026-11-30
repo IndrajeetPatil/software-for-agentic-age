@@ -520,23 +520,23 @@
 }
 
 .ladder .s0 {
-  min-height: 6.5em;
+  min-height: 8em;
   background: var(--cream);
 }
 .ladder .s1 {
-  min-height: 8.5em;
+  min-height: 10.5em;
   background: var(--yellow);
 }
 .ladder .s2 {
-  min-height: 10.5em;
+  min-height: 13em;
   background: var(--amber);
 }
 .ladder .s3 {
-  min-height: 12.5em;
+  min-height: 15.5em;
   background: var(--green);
 }
 .ladder .s4 {
-  min-height: 14.5em;
+  min-height: 18em;
   background: var(--pink);
 }
 

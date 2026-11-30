@@ -1120,7 +1120,9 @@ API catalogue, OAuth, MCP, WebMCP
 :::
 
 ::: {.callout-big}
-Levels 0–1: what you **already do for people**. Levels 2–4: the **agent extras**. **Personal sites can stop at level 3.**
+Levels 0–1: what you **already do for people**.\
+Levels 2–4: the **agent extras**.\
+**Personal sites can stop at level 3.**
 :::
 
 ::: {.notes}
