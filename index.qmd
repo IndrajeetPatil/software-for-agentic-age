@@ -677,34 +677,48 @@ Each MCP feature is a decorated Python function, and the SDK turns its type hint
 
 ## CLI or MCP?
 
-::: {.grid-2}
+:::: {.columns .align-middle}
 
-::: {.card .yellow .tilt-l}
+::: {.column width="50%"}
+
+![](media/cli-or-mcp.webp){width="520" height="293" fig-alt="A yellow CLI route links a developer's terminal and credentials to a software tool. A green MCP route connects an agent through a shared server with per-user identities and governance."}
+
+:::
+
+::: {.column width="50%"}
+
+:::: {.card-stack}
+
+::: {.card .yellow .card-compact}
 ::: {.card-title}
 Prefer a CLI when
 :::
 
-- the agent has a terminal (coding agents)
-- one developer, their own credentials
-- output needs piping and scripting
-- humans use the same tool
+- The agent has a terminal, such as a coding agent.
+- One developer uses their own credentials.
+- Output needs piping and scripting.
+- Humans use the same tool.
 :::
 
-::: {.card .green .tilt-r}
+::: {.card .green .card-compact}
 ::: {.card-title}
 Prefer MCP when
 :::
 
-- the agent has no shell (chat apps)
-- many users need per-user OAuth
-- you need central governance and audit
-- you want hosted, zero-install access
+- The agent has no shell, such as in a chat app.
+- Many users need per-user OAuth.
+- Central governance and audit are needed.
+- Hosted, zero-install access is useful.
 :::
 
+::::
+
 :::
+
+::::
 
 ::: {.notes}
-A CLI fits agents that already have shell access and developer credentials. MCP fits hosts that need a governed tool connection, such as a web assistant or an enterprise application. The right choice depends on where the agent runs and how access is controlled.
+A CLI fits agents that already have a terminal, especially coding agents. It suits a single developer using their own credentials, supports piping and scripting, and can be shared with human users. MCP suits agents without shell access, such as chat apps. It supports per-user OAuth across many users, central governance and audit, and hosted access without installation. Choose according to where the agent runs, how many users need access, and how the connection must be governed.
 :::
 
 ## Control delegated access
