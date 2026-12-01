@@ -2,6 +2,30 @@
 
 Prompts for original raster illustrations in the presentation. Each image's generation and conversion details appear with its prompt.
 
+## Slide: `cli-or-mcp.webp`
+
+Generated and revised with the built-in image generation tool on 1 December 2026, then converted to WebP with `cwebp -q 90 -m 6`.
+
+Alt text: A yellow CLI route links a developer's terminal and credentials to a software tool. A green MCP route connects an agent through a shared server with per-user identities and governance.
+
+```text
+Use case: infographic-diagram
+Asset type: wide raster illustration for a Quarto RevealJS presentation slide.
+Primary request: illustrate the choice between a command-line interface and MCP as two ways an AI agent can reach software capabilities.
+Scene/backdrop: flat warm paper #FAFAF5, wide landscape composition with generous margins.
+Subject: one AI agent on the right, two distinct access paths leading to the same software capability: on the left a developer terminal connected directly with a key; in the middle a governed tool connection routed through a host, with a user identity token and a small audit ledger. Make the direct CLI path feel local and hands-on; make the MCP path feel centrally governed and suitable for multiple users. Clear arrows and distinct routes, no overlap.
+Style/medium: crisp, minimal neo-brutalist editorial illustration; heavy #0A0A0A outlines, hard black offset shadows, flat geometric forms, slightly tilted paper cards, simple legible symbols. Match a polished presentation graphic.
+Color palette: paper #FAFAF5, cream #F5F5F0, ink #0A0A0A, yellow #FFD600, green #00C853, restrained pink #FF4081.
+Composition/framing: approximately 16:9 horizontal; balanced visual weight, clear separation between both paths, objects large enough to read when projected.
+Constraints: no words, letters, numbers, logos, gradients, texture, 3D, photorealism, decorative clutter, or frame. Keep every object and shadow fully in frame.
+```
+
+Revision prompt, applied to the generated illustration:
+
+```text
+Preserve the current illustration, composition, characters, routes, symbols, palette, and neo-brutalist drawing style. Make the two access routes self-explanatory by adding concise, crisp labels. On the upper yellow terminal route, add the label "CLI" with the smaller annotation "local · developer credentials". On the lower green shared-server route, add the label "MCP" with the smaller annotation "governed · per-user access". Place each label on a small flat paper plaque with a heavy black outline and crisp hard offset shadow, aligned near its corresponding route in clear open space; label text must be correctly spelled, high contrast, and large enough to read when projected. Keep labels separate from, and never touching, the existing illustrations and arrows. Use bold clean sans-serif lettering, ink #0A0A0A on warm paper #FAFAF5, with restrained yellow/green accents matching the corresponding paths. Only add the two specified labeled plaques; do not alter or remove existing objects, arrows, people, robot, symbols, colours, or path directions. No other words, logos, frame, gradients, texture, or photorealism. Keep everything fully in frame.
+```
+
 ## Same product, new user: `product-user-paths.webp`
 
 ```text
