@@ -6,7 +6,7 @@ Canonical URL: https://www.indrapatil.com/software-for-agentic-age/
 Source: https://github.com/IndrajeetPatil/software-for-agentic-age/
 Licence: CC0 1.0 Universal (third-party images keep their own licences)
 Publication date: 2026-10-07
-Last updated: 2026-11-28
+Last updated: 2026-12-01
 Language: English
 
 ## Summary
@@ -22,7 +22,7 @@ The talk assumes the audience knows what large language models and agents are. I
 - Agents reach products through three interfaces: an HTTP API, a CLI, and an MCP server. CLI and MCP are thin layers over a good API.
 - Agent-friendly CLIs provide structured output (`--json`), field selection, non-interactive flags (`--yes`), headless authentication via environment variables, meaningful exit codes, actionable errors on stderr, examples in `--help`, and stable output schemas.
 - Exemplars: the GitHub CLI (`gh --json --jq`, `GH_TOKEN`, `GH_PROMPT_DISABLED`, `gh api`).
-- MCP (Model Context Protocol) exposes tools, resources, and prompts to any agent host. The deck uses the current spec, 2026-07-28: every request is self-contained, carrying its protocol version and client capabilities in `_meta`, so no session pins it to one server replica; the HTTP transport also requires `MCP-Protocol-Version`, `Mcp-Method`, and `Mcp-Name` headers; `server/discover` reports capabilities, servers ask for user input by returning `input_required`, and cross-call state travels as explicit handles in tool arguments. A minimal Python server (MCP Python SDK 2.3.0) derives tool schemas from type hints and docstrings.
+- MCP (Model Context Protocol) is an open, stateless standard that exposes tools, resources, and prompts to any agent host. The deck uses the current spec, 2026-07-28: the host's MCP client calls `server/discover`, `tools/list`, and `tools/call` on the server, which wraps the product's API. Concrete example: once Figma's remote MCP server is added to Claude Code, Claude Code creates a Figma client that passes the server's tools to Claude; asked to build a frame, Claude calls `get_design_context` and Figma returns the layout as React and Tailwind code. A minimal Python server (MCP Python SDK 2.3.0) derives tool schemas from type hints and docstrings, so from `tools/list` alone the agent knows what a tool does, what to send, and what is required.
 - Prefer a CLI for coding agents with a terminal and a single user's credentials; prefer MCP for agents without a shell, per-user OAuth, and central governance. The context cost of an MCP server's tool definitions depends on how many it exposes and whether the host loads them up front or on demand; discoverable, task-shaped tools (for example Cloudflare's Code Mode) keep it small.
 - Agents act with borrowed credentials: least privilege, dry runs, idempotent writes that are safe to retry, explicit flags for destructive actions with consent from the user via the host, audit trails, and treating tool output as untrusted input.
 

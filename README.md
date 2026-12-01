@@ -32,8 +32,9 @@ Third-party images keep their own licences; the [CC0](LICENSE) dedication covers
 | `media/isitagentready-*.webp`                                | Screenshots of Cloudflare's [isitagentready.com](https://isitagentready.com/), captured 7 Oct 2026                                                                               |
 | `media/is-agentic-*.webp`                                    | Screenshots of Vercel's [is-agentic.com](https://is-agentic.com/), captured 7 Oct 2026                                                                                           |
 | `media/agent-journey-*`                                      | Screen recording of [zeiss.com](https://www.zeiss.com/) and a [ui-sdk rebuild](https://github.com/IndrajeetPatil/zeiss-ui-sdk), recorded 20 Nov 2026                             |
+| [`mermaid-icons.html`](mermaid-icons.html)                   | Claude, Claude Code, Figma, React, and Tailwind CSS logos from [SVG Logos](https://github.com/gilbarbara/logos) by Gil Barbara, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
-Screenshots and recordings are used for commentary and remain the property of their owners.
+Screenshots, recordings, and logos are used for commentary and remain the property of their owners; logos are trademarks of their owners.
 
 ## Development
 

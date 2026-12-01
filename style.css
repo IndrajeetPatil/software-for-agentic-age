@@ -1023,10 +1023,6 @@
 }
 
 /* Fit the stacked request blocks inside the slide. */
-.reveal .slides section#every-request-stands-alone .code-sm pre {
-  font-size: 0.48em;
-}
-
 /* Reserve two title lines so the three robots.txt blocks start level. */
 .reveal .slides section#participation-is-a-choice .card-title {
   min-height: 2.3em;

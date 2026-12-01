@@ -24,7 +24,9 @@ format:
     touch: true
     help: true
     include-in-header: meta-tags.html
-    include-after-body: accessibility.html
+    include-after-body:
+      - mermaid-icons.html
+      - accessibility.html
     link-external-newwindow: true
     mermaid:
       theme: neutral
@@ -280,7 +282,7 @@ A toy `todo` CLI in [Typer](https://typer.tiangolo.com/). Highlights mark the ag
 from json import dumps
 import typer
 
-app = typer.Typer(rich_markup_mode=None)  # plain text: no box art for agents
+app = typer.Typer(rich_markup_mode=None, add_completion=False)  # lean help
 TODOS = [{"id": 1, "title": "Write slides"}]
 
 @app.command("list")
@@ -352,10 +354,24 @@ Write slides
 Agent mode
 :::
 
+::: {.code-sm}
+
 ```{.bash filename="terminal"}
+$ todo --help
+Usage: todo [OPTIONS] COMMAND [ARGS]...
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  list    Show all todos.
+  delete  Delete a todo by id.
+
 $ todo list --json
 [{"id": 1, "title": "Write slides"}]
 ```
+
+:::
 
 :::
 
@@ -376,16 +392,16 @@ $ todo delete 1 --yes
 {"deleted": 1}
 ```
 
-:::
-
-::::
-
 ::: {.callout-big}
 Each error says **what went wrong** and **what to try next**.
 :::
 
+:::
+
+::::
+
 ::: {.notes}
-A formatted table is convenient for a person scanning a terminal. JSON is convenient for a program selecting fields and deciding its next action. Offering both avoids asking the agent to reconstruct structured data from colours, columns, and progress messages.
+An agent starts by reading the help text, which Typer builds from the docstrings, so it learns the available commands without any outside documentation. A formatted table is convenient for a person scanning a terminal. JSON is convenient for a program selecting fields and deciding its next action. Offering both avoids asking the agent to reconstruct structured data from colours, columns, and progress messages.
 :::
 
 ## Exemplar: GitHub CLI (`gh`)
@@ -442,7 +458,7 @@ The GitHub CLI combines ordinary commands with an authenticated API escape hatch
 
 ## What is MCP?
 
-The **Model Context Protocol** is an open standard for plugging tools and data into any agent host. Current spec: <span class="sticker yellow">2026-07-28</span>
+The **Model Context Protocol** is an open, **stateless** standard for plugging <span class="sticker yellow">tools</span>, <span class="sticker green">resources</span>, and <span class="sticker pink">prompts</span> into any agent host.
 
 ```{mermaid}
 %%| eval: true
@@ -452,45 +468,58 @@ flowchart LR
     subgraph Host["Agent host"]
         M[LLM] <--> C[MCP client]
     end
-    C <-- "server/discover<br/>tools/list<br/>tools/call" --> S[Your MCP server]
-    S <--> API[Your API]
+    C <-- "server/discover<br/>tools/list<br/>tools/call" --> S[MCP server]
+    S <--> API["Your product’s API"]
 
     classDef box fill:#ffffff,stroke:#0a0a0a,stroke-width:3px,color:#0a0a0a
     classDef yours fill:#ffd600,stroke:#0a0a0a,stroke-width:3px,color:#0a0a0a
-    class M,C box
-    class S,API yours
+    class M,C,API box
+    class S yours
     style Host fill:#f5f5f0,stroke:#0a0a0a,stroke-width:3px,color:#0a0a0a
 ```
 
-::: {.grid-3}
+```{mermaid}
+%%| eval: true
+%%| echo: false
+%%| fig-alt: "Flow diagram. The prompt Build this frame goes to Claude inside Claude Code, whose Figma client calls get_design_context on the Figma MCP server, which returns the frame as React and Tailwind code."
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false, "padding": 16}, "themeVariables": {"fontFamily": "Space Grotesk, sans-serif", "fontSize": "20px"}}}%%
+flowchart LR
+    U(["“Build this frame”"]) --> M
+    subgraph Host["Claude Code"]
+        M@{ icon: "logos:claude-icon", label: "Claude", pos: "b", h: 64 }
+        C@{ icon: "logos:claude-code", label: "Figma client", pos: "b", h: 64 }
+        M <--> C
+    end
+    C <-- "get_design_context" --> S@{ icon: "logos:figma", label: "Figma MCP server", pos: "b", h: 64 }
+    S -- "returns" --> Code
+    subgraph Code["Design as code"]
+        R@{ icon: "logos:react", label: "React", pos: "b", h: 64 }
+        T@{ icon: "logos:tailwindcss-icon", label: "Tailwind", pos: "b", h: 64 }
+    end
 
-::: {.card .yellow}
-**Tools**: actions the model can call
-:::
+    classDef box fill:#ffffff,stroke:#0a0a0a,stroke-width:3px,color:#0a0a0a
+    class U box
+    style Host fill:#f5f5f0,stroke:#0a0a0a,stroke-width:3px,color:#0a0a0a
+    style Code fill:#ffffff,stroke:#0a0a0a,stroke-width:3px,color:#0a0a0a
+```
 
-::: {.card .green}
-**Resources**: data the app can read
-:::
-
-::: {.card .pink}
-**Prompts**: templates the user can pick
-:::
-
+::: {.credit}
+Logos: [SVG Logos](https://github.com/gilbarbara/logos), CC0 1.0; trademarks of their owners
 :::
 
 ::: {.source}
-Source: [MCP specification 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28)
+Sources: [MCP specification 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28); Figma, [MCP server tools](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/); Anthropic, [Claude Code MCP docs](https://code.claude.com/docs/en/mcp)
 :::
 
 ::: {.notes}
-MCP stands for Model Context Protocol. It is an open specification for connecting AI applications to tools, resources, and prompt templates. It gives different hosts a common way to discover and invoke capabilities.
+MCP stands for Model Context Protocol. It is an open specification for connecting AI applications to tools the model can call, resources the app can read, and prompt templates the user can pick. It gives different hosts a common way to discover and invoke capabilities. It is also stateless: every request carries everything the server needs, so there is no session to set up, and any server replica can answer. Here is the same picture with real names. Figma runs a remote MCP server. Once it is added to Claude Code, Claude Code creates a Figma client, which connects to that server and passes its tools to Claude. When you ask Claude to build a selected frame, Claude calls the get design context tool, and Figma returns that frame's layout as React and Tailwind code, which Claude then adapts to your codebase. Neither side wrote custom integration code for the other.
 :::
 
 ## A minimal MCP server
 
 :::: {.columns}
 
-::: {.column width="52%"}
+::: {.column width="44%"}
 
 ::: {.code-sm}
 
@@ -516,7 +545,7 @@ if __name__ == "__main__":
 
 :::
 
-::: {.column width="48%"}
+::: {.column width="56%"}
 
 ::: {.code-sm}
 
@@ -543,7 +572,7 @@ if __name__ == "__main__":
 ::::
 
 ::: {.callout-big}
-Type hints and docstrings **become the interface**. Write them for a reader with no context.
+From `tools/list` alone, the agent knows **what the tool does**, **what to send**, and **what is required**.
 :::
 
 ::: {.source}
@@ -551,82 +580,7 @@ A stub: `add_todo` stores nothing and ignores `due`. Tested with the [MCP Python
 :::
 
 ::: {.notes}
-The MCP server example derives a tool's interface from Python type hints and a docstring. The description matters as much as the argument types: it helps the model decide whether this tool fits the current task and how to use it correctly.
-:::
-
-## Every request stands alone
-
-:::: {.columns}
-
-::: {.column width="58%"}
-
-::: {.code-sm}
-
-```{.default filename="POST /mcp: headers"}
-Content-Type: application/json
-Accept: application/json, text/event-stream
-MCP-Protocol-Version: 2026-07-28
-Mcp-Method: tools/call
-Mcp-Name: add_todo
-```
-
-```{.json filename="POST /mcp: body"}
-{
-  "jsonrpc": "2.0",
-  "id": 1,
-  "method": "tools/call",
-  "params": {
-    "name": "add_todo",
-    "arguments": {"title": "Write slides"},
-    "_meta": {
-      "io.modelcontextprotocol/protocolVersion":
-        "2026-07-28",
-      "io.modelcontextprotocol/clientCapabilities":
-        {}
-    }
-  }
-}
-```
-
-:::
-
-:::
-
-::: {.column width="42%"}
-
-::: {.code-sm}
-
-```{.json filename="200 OK: the result"}
-{
-  "jsonrpc": "2.0",
-  "id": 1,
-  "result": {
-    "resultType": "complete",
-    "content": [{
-      "type": "text",
-      "text": "{\"id\": 42, ...}"
-    }],
-    "isError": false
-  }
-}
-```
-
-:::
-
-::: {.card .yellow .card-compact}
-No sessions, so **any replica can take the request**. Cache discovery and reads by their hints; keep app state in a shared store.
-:::
-
-:::
-
-::::
-
-::: {.source}
-Sent with [curl](https://curl.se/) to the minimal `server.py` from the previous slide ([MCP Python SDK](https://py.sdk.modelcontextprotocol.io/v2/) 2.3.0); without the headers the server returns `400`. Response abridged. Specs: [Streamable HTTP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http), [caching](https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching).
-:::
-
-::: {.notes}
-In the specification version used by this presentation, each request carries its own protocol and capability information. The server does not need a long-lived session to interpret it. That makes requests easier to route between replicas behind a load balancer.
+The server is a few lines of Python. The SDK turns the type hints and the docstring into the schema on the right, which is all the agent sees. From that alone, it knows what the tool does, which arguments to send and in what types, and that only the title is required, so it can call the tool correctly on the first try without reading any documentation.
 :::
 
 ## CLI or MCP?
@@ -709,7 +663,7 @@ CLI and MCP determine how an agent reaches product capabilities. Keep the access
 
 ## Design beats protocol
 
-A naive MCP server exposes one tool per endpoint. Cloudflare's API has **2,500+** endpoints.
+A naïve MCP server exposes one tool per endpoint. Cloudflare's API has **2,500+** endpoints.
 
 ::: {.grid-2}
 
@@ -1897,6 +1851,7 @@ The resources on this slide provide the specifications, documentation, and pract
 | Slide | Image | Credit and licence |
 |-------|-------|--------------------|
 | The web was built for people | First web server at CERN | [Coolcaesar](https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), resized |
+| What is MCP? | Claude, Claude Code, Figma, React, and Tailwind CSS logos | [SVG Logos](https://github.com/gilbarbara/logos) by Gil Barbara, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/); trademarks of their owners |
 | Get indexed by Context7 | [context7.com](https://context7.com/) | Screenshot, Context7 (Upstash), 7 Oct 2026 |
 | Same journey, two builds | [zeiss.com](https://www.zeiss.com/) and a [ui-sdk rebuild](https://github.com/IndrajeetPatil/zeiss-ui-sdk) | Screen recording, author's experiment, 20 Nov 2026 |
 | Paste a URL, get a score | [isitagentready.com](https://isitagentready.com/) | Screenshot, Cloudflare, 7 Oct 2026 |
