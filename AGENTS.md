@@ -27,7 +27,8 @@ pull request.
 - **Visual over text.** No large blocks of prose on a slide. Prefer tables,
   Mermaid diagrams, cards, and screenshots.
 - **Spelling and punctuation.** Use British spelling in prose (colour, licence,
-  catalogue, artefact) and the Oxford comma in lists of three or more. Leave
+  catalogue, artefact), keep diacritics in loanwords (naïve, café, façade), and
+  the Oxford comma in lists of three or more. Leave
   code, identifiers, file names, URLs, quotations, and proper names (`license`
   in YAML, `.well-known/api-catalog`) as they are.
 - **Image classes.** Screenshots and screen recordings use `.shot`; photos use
@@ -35,9 +36,10 @@ pull request.
   `_quarto.yml`, or they are not copied to the built site.
 - **Sources and credits.** Every factual claim has a `.source` div at the
   bottom of its slide; when you rewrite a slide's claims, keep a `.source`
-  that supports the new wording. Every third-party image has a `.credit`
-  line under it **and** a row on the "Image credits" slide; screenshots
-  record the capture date. Keep both in sync.
+  that supports the new wording. Every third-party image or logo has a
+  `.credit` line under it, a row on the "Image credits" slide, **and** a row
+  in the README's "Image credits" table; screenshots record the capture
+  date. Keep all three in sync.
 - **Code blocks.** Always tag the language (`bash`, `python`, `json`,
   `markdown`, `html`). Files with no Pandoc grammar (`robots.txt`, HTTP
   headers) use `{.default}` for plain text. Add `filename="…"` for a labelled
@@ -51,7 +53,10 @@ pull request.
 - **Icons.** Icons are HTML spans backed by only the required SVG path data in
   `style.css`; no icon font or Quarto icon extension. When adding one, add only
   its mask data, preserve the source licence attribution, and keep an
-  accessible label where the icon conveys meaning.
+  accessible label where the icon conveys meaning. Brand logos inside
+  Mermaid diagrams are icon nodes (`@{ icon: "logos:…" }`) drawn from the
+  Iconify pack in `mermaid-icons.html`; add only the logos a diagram uses,
+  from CC0 sets, and credit them like third-party images.
 - **Mermaid.** Keep diagrams as Mermaid source, never pre-rendered SVGs. Open
   every `{mermaid}` chunk with `%%| eval: true` and `%%| echo: false`: the
   document-level `execute` options apply to diagram chunks too, and without
@@ -77,8 +82,10 @@ pull request.
   `pyyaml`. Do not add the `jupyter` metapackage: it pulls in JupyterLab and
   Notebook and only attracts irrelevant security alerts.
 - **Discoverability files.** Update `meta-tags.html` when the title,
-  description, or social card changes, and `llms.txt` / `llms-full.txt` (and
-  their `.well-known/` mirrors) when the content changes significantly.
+  description, or social card changes. Keep `llms-full.txt` in sync with the
+  deck's content in the same change, without asking: add, rewrite, or remove
+  its claims whenever a slide's claims change. Update `llms.txt` when the
+  topics change. Each `.well-known/` mirror stays identical to its root file.
 - **No new top-level files** without a clear reason; the structure is flat.
 
 ## Learn from mistakes
