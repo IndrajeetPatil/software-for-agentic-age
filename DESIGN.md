@@ -128,3 +128,5 @@ All colors must be defined in `_brand.yml` before being used in styles or markup
 - **Do** favor structured visual cards, Mermaid diagrams, tables, and screenshots over dense blocks of text.
 - **Don't** use soft box shadows or blurred gradients; keep shadows hard and offset (`6px 6px 0 #0A0A0A`).
 - **Don't** hard-code ad-hoc hex colors directly in `index.qmd`.
+- **Don't** give cards, callouts, or the label plaques in generated illustrations coloured edges or accent bars; use the uniform ink outline. Say so explicitly in image-generation prompts.
+- **Don't** fill a card yellow on a slide with a `.callout-big`, which is already yellow; use `cream` for neutral, descriptive cards.
