@@ -4,7 +4,7 @@ Prompts for original raster illustrations in the presentation. Each image's gene
 
 ## Slide: `cli-or-mcp.webp`
 
-Generated and revised with the built-in image generation tool on 1 December 2026, then converted to WebP with `cwebp -q 90 -m 6`.
+Generated and revised twice with the built-in image generation tool on 1 December 2026, then converted to WebP with `cwebp -q 90 -m 6`.
 
 Alt text: A yellow CLI route links a developer's terminal and credentials to a software tool. A green MCP route connects an agent through a shared server with per-user identities and governance.
 
@@ -24,6 +24,12 @@ Revision prompt, applied to the generated illustration:
 
 ```text
 Preserve the current illustration, composition, characters, routes, symbols, palette, and neo-brutalist drawing style. Make the two access routes self-explanatory by adding concise, crisp labels. On the upper yellow terminal route, add the label "CLI" with the smaller annotation "local · developer credentials". On the lower green shared-server route, add the label "MCP" with the smaller annotation "governed · per-user access". Place each label on a small flat paper plaque with a heavy black outline and crisp hard offset shadow, aligned near its corresponding route in clear open space; label text must be correctly spelled, high contrast, and large enough to read when projected. Keep labels separate from, and never touching, the existing illustrations and arrows. Use bold clean sans-serif lettering, ink #0A0A0A on warm paper #FAFAF5, with restrained yellow/green accents matching the corresponding paths. Only add the two specified labeled plaques; do not alter or remove existing objects, arrows, people, robot, symbols, colours, or path directions. No other words, logos, frame, gradients, texture, or photorealism. Keep everything fully in frame.
+```
+
+Label-plaque revision prompt, applied to the labelled illustration:
+
+```text
+Preserve the attached illustration exactly: composition, characters, robot, routes, arrows, key, server, ID badge, wrench hexagon, three users, audit book, gear card, palette, heavy #0A0A0A outlines, hard black offset shadows, and flat neo-brutalist drawing style. Change only the two label plaques. Remove the coloured vertical bar on the left edge of each plaque so every plaque is a plain warm-paper (#FAFAF5) rectangle with a uniform 3px-style heavy black outline on all four sides and a hard black offset shadow; no coloured edges, stripes, accent bars, glows, or coloured borders. Keep the exact text, spelling, and hierarchy: large bold "CLI" with smaller "local · developer credentials"; large bold "MCP" with smaller "governed · per-user access". Ink #0A0A0A bold sans-serif lettering, high contrast, legible when projected. No other words, logos, gradients, texture, photorealism, or frame. Keep everything fully in frame.
 ```
 
 ## Same product, new user: `product-user-paths.webp`
