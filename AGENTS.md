@@ -44,7 +44,9 @@ pull request.
   `markdown`, `html`). Files with no Pandoc grammar (`robots.txt`, HTTP
   headers) use `{.default}` for plain text. Add `filename="…"` for a labelled
   header. Code blocks clip rather than wrap, so keep every line within
-  its column: break long lines or wrap the block in `.code-sm`.
+  its column: break long lines or wrap the block in `.code-sm`. Inside a
+  tabset, `.code-sm` is extra small; use `.code-md` for short examples that
+  should stay readable.
 - **Spoken notes.** The read-aloud control speaks the `.notes` content. Write
   complete, audience-facing narration; keep staging cues, private reminders,
   and delivery checklists outside these blocks.
