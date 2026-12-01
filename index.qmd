@@ -663,7 +663,7 @@ CLI and MCP determine how an agent reaches product capabilities. Keep the access
 
 ## Design beats protocol
 
-A naive MCP server exposes one tool per endpoint. Cloudflare's API has **2,500+** endpoints.
+A naïve MCP server exposes one tool per endpoint. Cloudflare's API has **2,500+** endpoints.
 
 ::: {.grid-2}
 
