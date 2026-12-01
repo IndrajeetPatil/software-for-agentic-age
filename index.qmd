@@ -417,7 +417,7 @@ $ gh pr list --repo cli/cli --limit 3 \
 14617 bingtang9
 14583 BagToad
 
-# Escape hatch: any REST endpoint, authenticated
+# Escape hatch: any API endpoint, authenticated
 $ gh api repos/cli/cli --jq '.license.spdx_id'
 MIT
 ```
