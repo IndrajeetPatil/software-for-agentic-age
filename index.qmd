@@ -517,17 +517,20 @@ MCP stands for Model Context Protocol. It is an open specification for connectin
 
 ## A minimal MCP server
 
+::: {.panel-tabset}
+
+### Tool
+
 :::: {.columns}
 
-::: {.column width="44%"}
+::: {.column width="45%"}
 
-::: {.code-sm}
+::: {.code-md}
 
 ```{.python filename="server.py: you write"}
 from mcp.server import MCPServer
 
 mcp = MCPServer("Todo")
-
 
 @mcp.tool()
 def add_todo(
@@ -535,7 +538,6 @@ def add_todo(
 ) -> dict:
     """Create a todo. due: ISO date."""
     return {"id": 42, "title": title}
-
 
 if __name__ == "__main__":
     mcp.run("streamable-http")
@@ -545,9 +547,9 @@ if __name__ == "__main__":
 
 :::
 
-::: {.column width="56%"}
+::: {.column width="55%"}
 
-::: {.code-sm}
+::: {.code-md}
 
 ```{.json filename="tools/list: the agent sees"}
 {
@@ -571,16 +573,106 @@ if __name__ == "__main__":
 
 ::::
 
-::: {.callout-big}
-From `tools/list` alone, the agent knows **what the tool does**, **what to send**, and **what is required**.
+::: {.card .yellow .card-compact}
+The **model** calls it. It knows **what it does**, **what to send**, and **what is required**.
+:::
+
+### Resource
+
+:::: {.columns}
+
+::: {.column width="45%"}
+
+::: {.code-md}
+
+```{.python filename="server.py: add a resource"}
+@mcp.resource(
+    "todo://open",
+    mime_type="application/json",
+)
+def open_todos() -> str:
+    """All open todos."""
+    return '[{"id": 1, "title": "Ship"}]'
+```
+
+:::
+
+:::
+
+::: {.column width="55%"}
+
+::: {.code-md}
+
+```{.json filename="resources/list: the app sees"}
+{
+  "name": "open_todos",
+  "uri": "todo://open",
+  "description": "All open todos.",
+  "mimeType": "application/json"
+}
+```
+
+:::
+
+:::
+
+::::
+
+::: {.card .green .card-compact}
+The **app** reads it and adds the data to the context.
+:::
+
+### Prompt
+
+:::: {.columns}
+
+::: {.column width="45%"}
+
+::: {.code-md}
+
+```{.python filename="server.py: add a prompt"}
+@mcp.prompt()
+def plan_week(focus: str) -> str:
+    """Plan the week around a focus."""
+    return f"Plan my week. Focus: {focus}."
+```
+
+:::
+
+:::
+
+::: {.column width="55%"}
+
+::: {.code-md}
+
+```{.json filename="prompts/list: the user sees"}
+{
+  "name": "plan_week",
+  "description": "Plan the week around a focus.",
+  "arguments": [
+    {"name": "focus", "required": true}
+  ]
+}
+```
+
+:::
+
+:::
+
+::::
+
+::: {.card .pink .card-compact}
+The **user** picks it, often as a slash command, and gets a ready-made message.
+:::
+
 :::
 
 ::: {.source}
-A stub: `add_todo` stores nothing and ignores `due`. Tested with the [MCP Python SDK](https://py.sdk.modelcontextprotocol.io/v2/) 2.3.0, which speaks protocol 2026-07-28; schema output abridged.
+Stubs: nothing is stored and `due` is ignored. Tested with the [MCP Python SDK](https://py.sdk.modelcontextprotocol.io/v2/) 2.3.0, which speaks protocol 2026-07-28; output abridged. Who uses what: [tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools), [resources](https://modelcontextprotocol.io/specification/2026-07-28/server/resources), [prompts](https://modelcontextprotocol.io/specification/2026-07-28/server/prompts).
 :::
 
 ::: {.notes}
-The server is a few lines of Python. The SDK turns the type hints and the docstring into the schema on the right, which is all the agent sees. From that alone, it knows what the tool does, which arguments to send and in what types, and that only the title is required, so it can call the tool correctly on the first try without reading any documentation.
+Each MCP feature is a decorated Python function, and the SDK turns its type hints and docstring into what the client sees. A tool is for the model: from the schema alone, it knows what the tool does, which arguments to send, and that only the title is required, so it can call it correctly on the first try. A resource is data for the app: the host lists it, reads it, and decides when to add it to the model's context. A prompt is a template for the user, often offered as a slash command: the user picks it, supplies the focus, and the server returns the finished message for the model.
 :::
 
 ## CLI or MCP?
@@ -659,36 +751,6 @@ Sources: [MCP tools: user interaction](https://modelcontextprotocol.io/specifica
 
 ::: {.notes}
 CLI and MCP determine how an agent reaches product capabilities. Keep the access it receives narrow, make consequential writes safe to retry, ask for explicit intent before destructive actions, and record what happened. Treat text returned by tools as untrusted input because it can contain instructions aimed at the agent.
-:::
-
-## Design beats protocol
-
-A naïve MCP server exposes one tool per endpoint. Cloudflare's API has **2,500+** endpoints.
-
-::: {.grid-2}
-
-::: {.card .red .stat}
-<span class="num">~1.17M</span>
-<span class="label">tokens of tool definitions: one tool per endpoint</span>
-:::
-
-::: {.card .green .stat}
-<span class="num">~1,000</span>
-<span class="label">tokens of tool definitions: search() + execute()</span>
-:::
-
-:::
-
-::: {.callout-big}
-Expose **discoverable, task-shaped tools**, not raw endpoints. Let the agent search for detail on demand.
-:::
-
-::: {.source}
-The numbers compare what the tool definitions cost in context, not total task tokens, latency, or success rate. Source: Cloudflare, [Code Mode: give agents an entire API in 1,000 tokens](https://blog.cloudflare.com/code-mode-mcp/)
-:::
-
-::: {.notes}
-Choosing a protocol does not fix a confusing interface. Fifty poorly named tools can be as difficult to use as an inconsistent CLI. Focused actions, clear parameters, validation, and useful error messages matter whichever interface you choose.
 :::
 
 # Make software packages agent-ready {background-color="#FFD600"}
