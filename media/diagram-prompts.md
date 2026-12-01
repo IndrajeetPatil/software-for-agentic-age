@@ -4,7 +4,7 @@ Prompts for original raster illustrations in the presentation. Each image's gene
 
 ## Slide: `cli-or-mcp.webp`
 
-Generated and revised twice with the built-in image generation tool on 1 December 2026, then converted to WebP with `cwebp -q 90 -m 6`.
+Generated with the built-in image generation tool on 1 December 2026, then converted to WebP with `cwebp -q 90 -m 6`.
 
 Alt text: A yellow CLI route links a developer's terminal and credentials to a software tool. A green MCP route connects an agent through a shared server with per-user identities and governance.
 
@@ -13,23 +13,12 @@ Use case: infographic-diagram
 Asset type: wide raster illustration for a Quarto RevealJS presentation slide.
 Primary request: illustrate the choice between a command-line interface and MCP as two ways an AI agent can reach software capabilities.
 Scene/backdrop: flat warm paper #FAFAF5, wide landscape composition with generous margins.
-Subject: one AI agent on the right, two distinct access paths leading to the same software capability: on the left a developer terminal connected directly with a key; in the middle a governed tool connection routed through a host, with a user identity token and a small audit ledger. Make the direct CLI path feel local and hands-on; make the MCP path feel centrally governed and suitable for multiple users. Clear arrows and distinct routes, no overlap.
+Subject: one AI agent on the right, two distinct access paths leading left to the same software capability card (a slightly tilted paper card with a green gear). Along the upper yellow CLI path, the agent connects via a yellow key to a developer at a laptop showing a ">_" terminal icon, then continues left and down into the software capability card. Along the lower green MCP path, the agent connects through a green wrench hexagon, an ID badge card, a shared server with an open audit ledger (showing a green check mark) below it, and three distinct user icons, then points left into the software capability card. Clear arrows and distinct routes, no overlap.
+Labels: place two plain warm-paper (#FAFAF5) rectangular label plaques in clear open space, never touching existing illustrations or arrows—one above the upper yellow terminal route reading large bold "CLI" with smaller "local · developer credentials", and one below the lower green shared-server route reading large bold "MCP" with smaller "governed · per-user access". Give every plaque a uniform 3px-style heavy black (#0A0A0A) outline on all four sides and a hard black offset shadow, with no coloured edges, stripes, accent bars, glows, or coloured borders. Use #0A0A0A bold clean sans-serif lettering, high contrast, and legible when projected.
 Style/medium: crisp, minimal neo-brutalist editorial illustration; heavy #0A0A0A outlines, hard black offset shadows, flat geometric forms, slightly tilted paper cards, simple legible symbols. Match a polished presentation graphic.
 Color palette: paper #FAFAF5, cream #F5F5F0, ink #0A0A0A, yellow #FFD600, green #00C853, restrained pink #FF4081.
 Composition/framing: approximately 16:9 horizontal; balanced visual weight, clear separation between both paths, objects large enough to read when projected.
-Constraints: no words, letters, numbers, logos, gradients, texture, 3D, photorealism, decorative clutter, or frame. Keep every object and shadow fully in frame.
-```
-
-Revision prompt, applied to the generated illustration:
-
-```text
-Preserve the current illustration, composition, characters, routes, symbols, palette, and neo-brutalist drawing style. Make the two access routes self-explanatory by adding concise, crisp labels. On the upper yellow terminal route, add the label "CLI" with the smaller annotation "local · developer credentials". On the lower green shared-server route, add the label "MCP" with the smaller annotation "governed · per-user access". Place each label on a small flat paper plaque with a heavy black outline and crisp hard offset shadow, aligned near its corresponding route in clear open space; label text must be correctly spelled, high contrast, and large enough to read when projected. Keep labels separate from, and never touching, the existing illustrations and arrows. Use bold clean sans-serif lettering, ink #0A0A0A on warm paper #FAFAF5, with restrained yellow/green accents matching the corresponding paths. Only add the two specified labeled plaques; do not alter or remove existing objects, arrows, people, robot, symbols, colours, or path directions. No other words, logos, frame, gradients, texture, or photorealism. Keep everything fully in frame.
-```
-
-Label-plaque revision prompt, applied to the labelled illustration:
-
-```text
-Preserve the attached illustration exactly: composition, characters, robot, routes, arrows, key, server, ID badge, wrench hexagon, three users, audit book, gear card, palette, heavy #0A0A0A outlines, hard black offset shadows, and flat neo-brutalist drawing style. Change only the two label plaques. Remove the coloured vertical bar on the left edge of each plaque so every plaque is a plain warm-paper (#FAFAF5) rectangle with a uniform 3px-style heavy black outline on all four sides and a hard black offset shadow; no coloured edges, stripes, accent bars, glows, or coloured borders. Keep the exact text, spelling, and hierarchy: large bold "CLI" with smaller "local · developer credentials"; large bold "MCP" with smaller "governed · per-user access". Ink #0A0A0A bold sans-serif lettering, high contrast, legible when projected. No other words, logos, gradients, texture, photorealism, or frame. Keep everything fully in frame.
+Constraints: include only the two specified label plaques and their exact text; no other words, letters, numbers, logos, gradients, texture, 3D, photorealism, decorative clutter, or frame. Keep every object and shadow fully in frame.
 ```
 
 ## Same product, new user: `product-user-paths.webp`
