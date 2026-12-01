@@ -1373,7 +1373,7 @@ A site can also offer Markdown through content negotiation or a linked Markdown 
 
 :::: {.columns .align-middle}
 
-::: {.column width="55%"}
+::: {.column width="60%"}
 
 ```{.html filename="index.html"}
 <html lang="en-GB">
@@ -1385,6 +1385,7 @@ A site can also offer Markdown through content negotiation or a linked Markdown 
   {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
+    "dateModified": "2026-11-20",
     "mainEntity": {
       "@type": "Person",
       "name": "Jane Doe",
@@ -1397,7 +1398,7 @@ A site can also offer Markdown through content negotiation or a linked Markdown 
 
 :::
 
-::: {.column width="45%"}
+::: {.column width="40%"}
 
 | Signal | Keep it |
 |--------|---------|
@@ -1691,7 +1692,7 @@ The next step is to measure what works. Auditing and real task execution can sho
 [isitagentready.com](https://isitagentready.com/) by Cloudflare, 7 Oct 2026
 :::
 
-::: {.card .amber}
+::: {.card .cream}
 Discoverability, content, bot access, protocol discovery, and (unscored) commerce
 :::
 
@@ -1705,7 +1706,7 @@ Discoverability, content, bot access, protocol discovery, and (unscored) commerc
 [is-agentic.com](https://is-agentic.com/) by Vercel, 7 Oct 2026
 :::
 
-::: {.card .yellow}
+::: {.card .cream}
 Scored 0–100, skipping checks that don't apply, with a web UI, CLI, API **and** MCP server
 :::
 
