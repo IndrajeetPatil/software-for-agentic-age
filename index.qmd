@@ -469,7 +469,7 @@ flowchart LR
         M[LLM] <--> C[MCP client]
     end
     C <-- "server/discover<br/>tools/list<br/>tools/call" --> S[MCP server]
-    S <--> API["Your product’s API"]
+    S <--> API["Product API"]
 
     classDef box fill:#ffffff,stroke:#0a0a0a,stroke-width:3px,color:#0a0a0a
     classDef yours fill:#ffd600,stroke:#0a0a0a,stroke-width:3px,color:#0a0a0a
@@ -512,7 +512,7 @@ Sources: [MCP specification 2026-07-28](https://modelcontextprotocol.io/specific
 :::
 
 ::: {.notes}
-MCP stands for Model Context Protocol. It is an open specification for connecting AI applications to tools the model can call, resources the app can read, and prompt templates the user can pick. It gives different hosts a common way to discover and invoke capabilities. It is also stateless: every request carries everything the server needs, so there is no session to set up, and any server replica can answer. Here is the same picture with real names. Figma runs a remote MCP server. Once it is added to Claude Code, Claude Code creates a Figma client, which connects to that server and passes its tools to Claude. When you ask Claude to build a selected frame, Claude calls the get design context tool, and Figma returns that frame's layout as React and Tailwind code, which Claude then adapts to your codebase. Neither side wrote custom integration code for the other.
+MCP stands for Model Context Protocol. It is an open specification for connecting AI applications to tools the model can call, resources the app can read, and prompt templates the user can pick. It gives different hosts a common way to discover and invoke capabilities. It is also stateless: every request carries everything the server needs, so there is no session to set up, and any server replica can answer. Here is the same picture with real names. Figma runs a remote MCP server. Once it is added to Claude Code, Claude Code creates a Figma client, which connects to that server and passes its tools to Claude. When a user asks Claude to build a selected frame, Claude calls the get design context tool, and Figma returns that frame's layout as React and Tailwind code, which Claude then adapts to the user's codebase. Neither side wrote custom integration code for the other.
 :::
 
 ## A minimal MCP server
@@ -721,7 +721,7 @@ Prefer MCP when
 A CLI fits agents that already have a terminal, especially coding agents. It suits a single developer using their own credentials, supports piping and scripting, and can be shared with human users. MCP suits agents without shell access, such as chat apps. It supports per-user OAuth across many users, central governance and audit, and hosted access without installation. Choose according to where the agent runs, how many users need access, and how the connection must be governed.
 :::
 
-## Control delegated access
+## Build guardrails into your CLI or MCP server
 
 ::: {.grid-2}
 
@@ -729,21 +729,21 @@ A CLI fits agents that already have a terminal, especially coding agents. It sui
 ::: {.card-title}
 🔑 Least privilege
 :::
-Use scoped, short-lived, read-only tokens by default.
+Accept scoped, short-lived tokens; default to read-only.
 :::
 
 ::: {.card .amber}
 ::: {.card-title}
 🧪 Dry runs, safe retries
 :::
-Dry-run writes; use idempotency keys for safe retries.
+Offer dry runs for writes; accept idempotency keys for safe retries.
 :::
 
 ::: {.card .pink}
 ::: {.card-title}
 🛑 Explicit intent
 :::
-Require explicit consent for destructive actions.
+Require an explicit flag or confirmation for destructive actions.
 :::
 
 ::: {.card .green}
@@ -756,15 +756,15 @@ Identify agent traffic and log consequential actions.
 :::
 
 ::: {.callout-big .callout-compact}
-Treat tool output as **untrusted input**.
+Validate tool inputs; **sanitise tool output** before it reaches the model.
 :::
 
 ::: {.source}
-Sources: [MCP tools: user interaction](https://modelcontextprotocol.io/specification/2026-07-28/server/tools), [Stripe idempotent requests](https://docs.stripe.com/api/idempotent_requests)
+Sources: [MCP tools: security considerations](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations), [Stripe idempotent requests](https://docs.stripe.com/api/idempotent_requests)
 :::
 
 ::: {.notes}
-CLI and MCP determine how an agent reaches product capabilities. Keep the access it receives narrow, make consequential writes safe to retry, ask for explicit intent before destructive actions, and record what happened. Treat text returned by tools as untrusted input because it can contain instructions aimed at the agent.
+These are guardrails to build into the CLI or MCP server itself, because the agents that call it act with a user's borrowed credentials. Accept narrowly scoped, short-lived tokens and default to read-only. Offer dry runs for writes and accept idempotency keys, so a retried request does not repeat its effect. Require an explicit flag or a confirmation before destructive actions, and identify agent traffic in your logs. Validate every input, and sanitise what your tools return, because returned text reaches the model and can carry instructions aimed at it.
 :::
 
 # Make software packages agent-ready {background-color="#FFD600"}
