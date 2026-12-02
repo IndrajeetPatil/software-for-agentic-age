@@ -38,7 +38,7 @@ description-meta: "How to help AI agents operate software, use package skills an
 license: "CC0 1.0 Universal"
 pagetitle: "Building Software Products for the Agentic Age"
 author-meta: "Indrajeet Patil"
-date-meta: "2026-10-07"
+date-meta: "2026-12-02"
 lang: "en"
 dir: "ltr"
 image: "media/social-media-card.webp"
