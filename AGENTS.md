@@ -24,6 +24,12 @@ pull request.
   layout in `style.css` (`--gap-block`, `--gap-caption`, `--gutter`); do not
   add per-block margins to fix the spacing of a single slide. Keep the theme
   `simple` and the format `revealjs`.
+- **Slide ids.** Pandoc derives a slide's id from its heading text, so
+  renaming a heading silently drops any `section#…` rule in `style.css` or
+  link that targets it. Give a slide that has its own rules an explicit,
+  title-independent id (`## Title {#agenda}`), and before renaming a heading,
+  search for its old id. After any slide change, look at the rendered slide;
+  a successful `just render` does not catch overflow.
 - **Visual over text.** No large blocks of prose on a slide. Prefer tables,
   Mermaid diagrams, cards, and screenshots.
 - **Spelling and punctuation.** Use British spelling in prose (colour, licence,

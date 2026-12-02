@@ -943,68 +943,68 @@
 }
 
 /* Keep dense opening slides inside RevealJS's fixed-height slide canvas. */
-.reveal .slides section#the-agentic-age-has-already-arrived > .grid-3 {
+.reveal .slides section#agentic-web-arrived > .grid-3 {
   gap: 0.8em;
   padding-block: 0.1em 0.3em;
 }
 
-.reveal .slides section#the-agentic-age-has-already-arrived .card {
+.reveal .slides section#agentic-web-arrived .card {
   padding-block: 0.4em;
 }
 
-.reveal .slides section#the-agentic-age-has-already-arrived .stat .num {
+.reveal .slides section#agentic-web-arrived .stat .num {
   font-size: 1.65em;
 }
 
-.reveal .slides section#the-agentic-age-has-already-arrived .stat .label {
+.reveal .slides section#agentic-web-arrived .stat .label {
   font-size: 0.44em;
   line-height: 1.2;
 }
 
-.reveal .slides section#the-agentic-age-has-already-arrived > .fragment h3 {
+.reveal .slides section#agentic-web-arrived > .fragment h3 {
   font-size: 1.05em;
   margin-top: 0.3em;
   margin-bottom: 0.25em;
 }
 
-.reveal .slides section#the-agentic-age-has-already-arrived > .fragment p {
+.reveal .slides section#agentic-web-arrived > .fragment p {
   margin: 0.2em 0;
   font-size: 0.8em;
 }
 
-.reveal .slides section#the-agentic-age-has-already-arrived .bars {
+.reveal .slides section#agentic-web-arrived .bars {
   font-size: 0.58em;
   gap: 0.3em 0.6em;
 }
 
-.reveal .slides section#the-agentic-age-has-already-arrived .source {
+.reveal .slides section#agentic-web-arrived .source {
   margin-top: 0.35em;
 }
 
-.reveal .slides section#what-youll-learn-today > .grid-2 {
+.reveal .slides section#agenda > .grid-2 {
   gap: 0.8em;
   padding-block: 0.1em 0.3em;
 }
 
-.reveal .slides section#what-youll-learn-today .card {
+.reveal .slides section#agenda .card {
   padding: 0.45em 0.7em;
   font-size: 0.78em;
 }
 
-.reveal .slides section#what-youll-learn-today .card-title {
+.reveal .slides section#agenda .card-title {
   margin-bottom: 0.2em;
 }
 
-.reveal .slides section#what-youll-learn-today .card ul {
+.reveal .slides section#agenda .card ul {
   margin-top: 0.25em;
   margin-bottom: 0.15em;
 }
 
-.reveal .slides section#what-youll-learn-today .card li {
+.reveal .slides section#agenda .card li {
   margin-bottom: 0.2em;
 }
 
-.reveal .slides section#what-youll-learn-today > .callout-big {
+.reveal .slides section#agenda > .callout-big {
   margin-top: 0.25em;
   font-size: 0.9em;
 }

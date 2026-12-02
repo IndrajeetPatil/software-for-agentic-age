@@ -69,55 +69,7 @@ Source code for these slides can be found [on GitHub](https://github.com/Indraje
 Welcome. This talk is about building software products and websites that AI agents can use on people's behalf. These users work through text, tools, and repeated actions. We will look at what helps them find information, operate a product, and understand the result.
 :::
 
-## The agentic age has already arrived
-
-::: {.grid-3}
-
-::: {.card .pink .stat .tilt-l}
-<span class="num">&lt; 50%</span>
-<span class="label">of HTML page requests on Cloudflare come from a human</span>
-:::
-
-::: {.card .amber .stat .tilt-r}
-<span class="num">&gt; 1,700%</span>
-<span class="label">growth in daily AI agent requests on Cloudflare in one year</span>
-:::
-
-::: {.card .yellow .stat .tilt-l}
-<span class="num">2 : 1</span>
-<span class="label">agent requests to human page loads on Mintlify-hosted docs</span>
-:::
-
-:::
-
-::: {.source}
-Sources: Cloudflare, [From ranking to recommended](https://blog.cloudflare.com/aeo/) (Aug 2026) and [The Internet has a second audience](https://blog.cloudflare.com/agentic-web/) (Sep 2026); Mintlify, [State of Knowledge 2026](https://www.mintlify.com/blog/the-state-of-knowledge-2026-highlights) (Aug 2026: 257M agent requests, 131M human page loads)
-:::
-
-::: {.fragment}
-### Most of the web isn't there yet
-
-Adoption among [Cloudflare Radar](https://radar.cloudflare.com/)'s top 200,000 domains, Apr 2026:
-
-```{=html}
-<div class="bars" role="img" aria-label="Bar chart: robots.txt present on 78% of sites, Content Signals on 4%, Markdown negotiation on 3.9%, MCP Server Cards on fewer than 15 sites">
-  <span><code>robots.txt</code> present</span><span class="track"><span class="fill" style="width: 78%;"></span></span><span class="val">78%</span>
-  <span>Content Signals</span><span class="track"><span class="fill" style="width: 4%;"></span></span><span class="val">4%</span>
-  <span>Markdown negotiation</span><span class="track"><span class="fill" style="width: 3.9%;"></span></span><span class="val">3.9%</span>
-  <span>MCP Server Card</span><span class="track"><span class="fill" style="width: 0%;"></span></span><span class="val">&lt;15 sites</span>
-</div>
-```
-
-::: {.source}
-Source: Cloudflare, [Introducing the Agent Readiness score](https://blog.cloudflare.com/agent-readiness/)
-:::
-:::
-
-::: {.notes}
-Why should this matter to you now? Because the shift has already happened. Cloudflare, which sits in front of roughly a fifth of the web, reports that fewer than half of the HTML page requests it sees now come from a human. Over the past year, daily requests from AI agents on its network grew by more than seventeen hundred per cent. Developer documentation shows the same pattern: on sites hosted by Mintlify, agents made about twice as many requests as people made page loads in August 2026. These measures count requests rather than people, so they are not like-for-like, but the direction is clear. But are our products ready for them? Cloudflare scanned the top two hundred thousand domains on its Radar ranking to find out. Most sites publish a robots file, a convention that dates back to the nineties. Very few go further. Only about four per cent declare how their content may be used by AI, fewer than four per cent can serve a clean Markdown version of a page to an agent, and fewer than fifteen sites advertise an MCP server that agents can discover. Demand from agents has grown quickly, but most products are still built only for people with browsers.
-:::
-
-## What you'll learn today
+## What we'll discuss today {#agenda}
 
 ::: {.grid-2}
 
@@ -231,7 +183,7 @@ Let’s start with products agents can operate: the interfaces through which the
 ::::
 
 ::: {.callout-big}
-Build a good API. Add a CLI or MCP where they fit.
+Build a good API. CLI and MCP make it **cheap and safe**.
 :::
 
 ::: {.source}
@@ -240,32 +192,6 @@ Hosts can defer MCP tool schemas and load them on demand: see Anthropic's [tool 
 
 ::: {.notes}
 There are three common entry points: an HTTP API, a command-line interface, and a Model Context Protocol server. Build the product capability once, then expose the interfaces that fit your users' agents.
-:::
-
-## Why not just the API?
-
-An agent *can* call raw HTTP, but every call costs it work and tokens.
-
-| Task | Raw API: the agent must… | CLI or MCP: the wrapper… |
-|------|--------------------------|--------------------------|
-| **Discover** | Read a large OpenAPI spec | Answers `--help` or lists tools on demand |
-| **Authenticate** | Manage tokens, headers, OAuth flows | Logs in once (`gh auth login`, host OAuth) |
-| **Call** | Build URLs, paginate, retry | Runs one command or tool call |
-| **Read results** | Wade through full JSON payloads | Returns only the fields it needs |
-| **Stay safe** | Hit any endpoint, including writes | Exposes scoped, confirmable actions |
-
-: {tbl-colwidths="[18,41,41]"}
-
-::: {.callout-big}
-The API is the **foundation**. CLI and MCP make it **cheap and safe** for an agent to use.
-:::
-
-::: {.source}
-Sources: Anthropic, [Writing effective tools for AI agents](https://www.anthropic.com/engineering/writing-tools-for-agents); Cloudflare, [Code Mode MCP](https://blog.cloudflare.com/code-mode-mcp/); Speakeasy, [Making your CLI agent-friendly](https://www.speakeasy.com/blog/engineering-agent-friendly-cli)
-:::
-
-::: {.notes}
-Agents can call an HTTP API directly, but they must first learn its shape, handle authentication, assemble requests, page through results, and read verbose responses, all inside a limited context window. A CLI or an MCP server packages that work into a few task-shaped actions with sensible defaults, compact output, and guardrails around risky operations. The API remains the source of truth; the wrappers make it practical for agents.
 :::
 
 ## A minimal agent-friendly CLI
@@ -768,6 +694,32 @@ Sources: [MCP tools: security considerations](https://modelcontextprotocol.io/sp
 These are guardrails to build into the CLI or MCP server itself, because the agents that call it act with a user's borrowed credentials. Accept narrowly scoped, short-lived tokens and default to read-only. Offer dry runs for writes and accept idempotency keys, so a retried request does not repeat its effect. Require an explicit flag or a confirmation before destructive actions, and identify agent traffic in your logs. Validate every input, and sanitise what your tools return, because returned text reaches the model and can carry instructions aimed at it.
 :::
 
+## Why not just the API?
+
+An agent *can* call raw HTTP, but every call costs it work and tokens.
+
+| Task | Raw API: the agent must… | CLI or MCP: the wrapper… |
+|------|--------------------------|--------------------------|
+| **Discover** | Read a large OpenAPI spec | Answers `--help` or lists tools on demand |
+| **Authenticate** | Manage tokens, headers, OAuth flows | Logs in once (`gh auth login`, host OAuth) |
+| **Call** | Build URLs, paginate, retry | Runs one command or tool call |
+| **Read results** | Wade through full JSON payloads | Returns only the fields it needs |
+| **Stay safe** | Hit any endpoint, including writes | Exposes scoped, confirmable actions |
+
+: {tbl-colwidths="[18,41,41]"}
+
+::: {.callout-big}
+The API is the **foundation**. CLI and MCP make it **cheap and safe** for an agent to use.
+:::
+
+::: {.source}
+Sources: Anthropic, [Writing effective tools for AI agents](https://www.anthropic.com/engineering/writing-tools-for-agents); Cloudflare, [Code Mode MCP](https://blog.cloudflare.com/code-mode-mcp/); Speakeasy, [Making your CLI agent-friendly](https://www.speakeasy.com/blog/engineering-agent-friendly-cli)
+:::
+
+::: {.notes}
+Agents can call an HTTP API directly, but they must first learn its shape, handle authentication, assemble requests, page through results, and read verbose responses, all inside a limited context window. A CLI or an MCP server packages that work into a few task-shaped actions with sensible defaults, compact output, and guardrails around risky operations. The API remains the source of truth; the wrappers make it practical for agents.
+:::
+
 # Make software packages agent-ready {background-color="#FFD600"}
 
 ::: {.tag}
@@ -1034,6 +986,54 @@ Sources: Vercel, [Make your site readable by AI agents](https://vercel.com/kb/gu
 
 ::: {.notes}
 The web was built for people. Since the first web server at CERN, pages have been designed for someone looking at a screen, using a mouse, in a browser that runs JavaScript. Today, software agents visit the same pages, fetching, parsing, and clicking on a person's behalf. The good news is that everything that made a site work well for people still matters for agents. Agents need a few extra things on top.
+:::
+
+## The agentic web has already arrived {#agentic-web-arrived}
+
+::: {.grid-3}
+
+::: {.card .pink .stat .tilt-l}
+<span class="num">&lt; 50%</span>
+<span class="label">of HTML page requests on Cloudflare come from a human</span>
+:::
+
+::: {.card .amber .stat .tilt-r}
+<span class="num">&gt; 1,700%</span>
+<span class="label">growth in daily AI agent requests on Cloudflare in one year</span>
+:::
+
+::: {.card .yellow .stat .tilt-l}
+<span class="num">2 : 1</span>
+<span class="label">agent requests to human page loads on Mintlify-hosted docs</span>
+:::
+
+:::
+
+::: {.source}
+Sources: Cloudflare, [From ranking to recommended](https://blog.cloudflare.com/aeo/) (Aug 2026) and [The Internet has a second audience](https://blog.cloudflare.com/agentic-web/) (Sep 2026); Mintlify, [State of Knowledge 2026](https://www.mintlify.com/blog/the-state-of-knowledge-2026-highlights) (Aug 2026: 257M agent requests, 131M human page loads)
+:::
+
+::: {.fragment}
+### Most of the web isn't there yet
+
+Adoption among [Cloudflare Radar](https://radar.cloudflare.com/)'s top 200,000 domains, Apr 2026:
+
+```{=html}
+<div class="bars" role="img" aria-label="Bar chart: robots.txt present on 78% of sites, Content Signals on 4%, Markdown negotiation on 3.9%, MCP Server Cards on fewer than 15 sites">
+  <span><code>robots.txt</code> present</span><span class="track"><span class="fill" style="width: 78%;"></span></span><span class="val">78%</span>
+  <span>Content Signals</span><span class="track"><span class="fill" style="width: 4%;"></span></span><span class="val">4%</span>
+  <span>Markdown negotiation</span><span class="track"><span class="fill" style="width: 3.9%;"></span></span><span class="val">3.9%</span>
+  <span>MCP Server Card</span><span class="track"><span class="fill" style="width: 0%;"></span></span><span class="val">&lt;15 sites</span>
+</div>
+```
+
+::: {.source}
+Source: Cloudflare, [Introducing the Agent Readiness score](https://blog.cloudflare.com/agent-readiness/)
+:::
+:::
+
+::: {.notes}
+How many of those visitors are agents already? More than you might think. Cloudflare, which sits in front of roughly a fifth of the web, reports that fewer than half of the HTML page requests it sees now come from a human. Over the past year, daily requests from AI agents on its network grew by more than seventeen hundred per cent. Developer documentation shows the same pattern: on sites hosted by Mintlify, agents made about twice as many requests as people made page loads in August 2026. These measures count requests rather than people, so they are not like-for-like, but the direction is clear. But are our websites ready for them? Cloudflare scanned the top two hundred thousand domains on its Radar ranking to find out. Most sites publish a robots file, a convention that dates back to the nineties. Very few go further. Only about four per cent declare how their content may be used by AI, fewer than four per cent can serve a clean Markdown version of a page to an agent, and fewer than fifteen sites advertise an MCP server that agents can discover. Demand from agents has grown quickly, but most websites are still built only for people with browsers.
 :::
 
 ## Who are the machine visitors?
@@ -1303,7 +1303,7 @@ Many fetchers never run JavaScript, so they see **nothing**.
 
 ::: {.card .green}
 ::: {.card-title}
-✅ Server-rendered page
+✅ SSR or static page
 :::
 
 ```{.html}
@@ -1327,11 +1327,11 @@ Pro plans have a $20 included credit
 ```
 
 ::: {.source}
-Source: Vercel, [Make your site readable by AI agents](https://vercel.com/kb/guide/make-your-site-readable-by-ai-agents). Output checked with [curl](https://curl.se/) on 30 Nov 2026.
+Sources: Vercel, [Make your site readable by AI agents](https://vercel.com/kb/guide/make-your-site-readable-by-ai-agents); web.dev, [Rendering on the Web](https://web.dev/articles/rendering-on-the-web) (SSR = server-side rendering). Output checked with [curl](https://curl.se/) on 30 Nov 2026.
 :::
 
 ::: {.notes}
-A readable page returns its actual content in the initial HTML. A successful response should contain the prices or article text that the visitor requested, rather than an empty placeholder that needs JavaScript to become useful.
+A readable page returns its actual content in the initial HTML, whether the server renders it on each request or a build step generates it ahead of time. A successful response should contain the prices or article text that the visitor requested, rather than an empty placeholder that needs JavaScript to become useful.
 :::
 
 ## Level 2: serve Markdown to agents
