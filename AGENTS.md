@@ -87,7 +87,9 @@ pull request.
   description, or social card changes. Keep `llms-full.txt` in sync with the
   deck's content in the same change, without asking: add, rewrite, or remove
   its claims whenever a slide's claims change. Update `llms.txt` when the
-  topics change. Each `.well-known/` mirror stays identical to its root file.
+  topics change. Each `.well-known/` mirror stays byte-identical to its root
+  file: whenever you edit `llms.txt` or `llms-full.txt`, copy it over its
+  mirror in the same commit. `just render` fails when they differ.
 - **No new top-level files** without a clear reason; the structure is flat.
 
 ## Learn from mistakes
