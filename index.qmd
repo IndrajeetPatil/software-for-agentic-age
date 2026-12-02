@@ -1179,7 +1179,7 @@ Think of agent readiness as a ladder with five levels. Levels zero and one are n
 </div>
 ```
 
-The agent sees an **unnamed** element.
+The agent sees a **generic, unnamed** element.
 :::
 
 ::: {.card .green}
@@ -1219,7 +1219,7 @@ Sources: [Google: AI features and your website](https://developers.google.com/se
 :::
 
 ::: {.notes}
-Level zero is the foundation you already build for people. A screen reader and a browser agent both read the accessibility tree, so a real button with a visible label is understandable to both, while a clickable div with an icon is a mystery. The same goes for search basics, performance, and HTTPS. Google says all existing SEO fundamentals remain worthwhile, and Chrome's Lighthouse documentation notes that agents use the accessibility tree to find interactive elements.
+Level zero is the foundation you already build for people. A screen reader and a browser agent both read the accessibility tree, so a real button with a visible label is understandable to both, while a clickable div with an unlabelled icon is a mystery: it has no button role, so nothing says it can be clicked, and no text, so nothing says what it does. The same goes for search basics, performance, and HTTPS. Google says all existing SEO fundamentals remain worthwhile, and Chrome's Lighthouse documentation notes that agents use the accessibility tree to find interactive elements.
 :::
 
 ## Level 1: choose who may find you
