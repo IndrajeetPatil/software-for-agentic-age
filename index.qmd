@@ -663,14 +663,14 @@ Accept scoped, short-lived tokens; default to read-only.
 ::: {.card-title}
 🧪 Dry runs, safe retries
 :::
-Offer dry runs for writes; accept idempotency keys for safe retries.
+Offer dry runs; accept idempotency keys for retries.
 :::
 
 ::: {.card .pink}
 ::: {.card-title}
 🛑 Explicit intent
 :::
-Require an explicit flag or confirmation for destructive actions.
+Require a flag or confirmation for destructive actions.
 :::
 
 ::: {.card .green}
@@ -867,7 +867,7 @@ You can use uv to install Python ...
 ::::
 
 ::: {.card .yellow .tilt-l}
-[Zensical](https://zensical.org/) and [MkDocs](https://www.mkdocs.org/) both support the [`llmstxt` plugin](https://github.com/pawamoy/mkdocs-llmstxt), which writes these files on every build.
+[Zensical](https://zensical.org/) and [MkDocs](https://www.mkdocs.org/): the [`llmstxt` plugin](https://github.com/pawamoy/mkdocs-llmstxt) writes them on build.
 :::
 
 ::: {.source}
@@ -1239,7 +1239,7 @@ Disallow: /
 
 ::: {.card .yellow}
 ::: {.card-title}
-⚖️ Search, no training
+⚖️ No training
 :::
 
 ```{.default filename="robots.txt"}
