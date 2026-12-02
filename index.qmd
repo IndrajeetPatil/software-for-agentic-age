@@ -1631,26 +1631,6 @@ Same task, prompt, and browser tools for both agents. The rebuild has less conte
 Here is a small experiment. Two agents got the same task: start at the ZEISS homepage, find the trail cameras, filter the shop, and add two of the cheapest wide-angle camera to the cart. On the left is the live site; on the right, a rebuild of the same pages with ui-sdk. Both agents finished with the correct cart. On the live site, the agent needed thirty-six actions, fourteen workarounds, and three tabs across two sites, and read about four times as much page text. Neither agent used WebMCP; they read the accessibility tree. So most of the gain comes from components with clear names and honest state. The rebuild is smaller and stays on one domain, which accounts for part of the difference. When the agent used the WebMCP tools, they were efficient for changing state, but it still needed the page to follow links and read prices. The tools add to good markup; they do not replace it.
 :::
 
-## Your host decides some of this
-
-| Capability | Static host (e.g. GitHub Pages) | Programmable edge (Cloudflare, Vercel, Netlify) |
-|------------|:-------------------------------:|:-----------------------------------------------:|
-| `robots.txt`, sitemap, `llms.txt` | ✅ | ✅ |
-| `.md` mirrors + `<link rel="alternate">` | ✅ | ✅ |
-| `Link` response headers (RFC 8288) | ❌ fixed headers | ✅ |
-| `Accept: text/markdown` negotiation | ❌ | ✅ toggle or rewrite rule |
-| Bot management, enforced blocking | ❌ | ✅ |
-
-: {tbl-colwidths="[36,28,36]"}
-
-::: {.callout-big}
-Some failing checks are **hosting decisions, not code bugs**. Use the static substitutes and move on.
-:::
-
-::: {.notes}
-Some capabilities depend on the hosting platform. Static hosting can publish HTML and Markdown files, but dynamic content negotiation and custom response headers need support from the server or an edge layer. Choose the implementation that your host can actually provide.
-:::
-
 ## Personal vs commercial sites
 
 | | Personal, non-commercial | Commercial |
@@ -1786,6 +1766,26 @@ Lighthouse also has an experimental *Agentic Browsing* category (Chrome 150+). S
 
 ::: {.notes}
 A scanner finding can become a focused engineering task. Both of these scanners turn failed checks into a prompt you can hand to a coding agent; review the resulting change like any other pull request, because the report is evidence to evaluate, not an instruction to accept uncritically. The same checks run from the command line, so you can add them to continuous integration. Establish a baseline for your own site, then fail the build when the score drops below it.
+:::
+
+## Not every check is yours to pass
+
+| Capability | Static host (e.g. GitHub Pages) | Programmable edge (Cloudflare, Vercel, Netlify) |
+|------------|:-------------------------------:|:-----------------------------------------------:|
+| `robots.txt`, sitemap, `llms.txt` | ✅ | ✅ |
+| `.md` mirrors + `<link rel="alternate">` | ✅ | ✅ |
+| `Link` response headers (RFC 8288) | ❌ fixed headers | ✅ |
+| `Accept: text/markdown` negotiation | ❌ | ✅ toggle or rewrite rule |
+| Bot management, enforced blocking | ❌ | ✅ |
+
+: {tbl-colwidths="[36,28,36]"}
+
+::: {.callout-big}
+Even if you do everything right, **some checks depend on your host**. Use the static substitutes and move on.
+:::
+
+::: {.notes}
+One caution before you chase a perfect score: even if you do everything right, some checks are outside your control. They depend on the hosting platform. Static hosting can publish HTML and Markdown files, but dynamic content negotiation and custom response headers need support from the server or an edge layer. Use the substitutes your host can provide, and do not treat the remaining failures as defects in your site.
 :::
 
 # Wrapping up {background-color="#FFD600"}

@@ -43,12 +43,12 @@ The talk assumes the audience knows what large language models and agents are. I
 - A maturity ladder whose first two levels are what a well-built site already does for people, with agent extras on top: foundations (semantic, accessible, fast HTML over HTTPS), discoverable (robots.txt, sitemap, content signals), readable (server-rendered or static HTML, llms.txt, Markdown via content negotiation or .md mirrors), trustworthy (structured data, trust pages, honest status codes), and operable (API catalogue, OAuth protected-resource metadata, MCP Server Card, Agent Skills index, WebMCP, agentic commerce).
 - Component libraries can make a page operable by agents. ui-sdk gives components accessible roles, names, and state, and registers generic snapshot, query, and act tools through WebMCP; hand-written WebMCP tools and hook libraries are alternatives. In a side-by-side buyer journey, an agent on a ui-sdk rebuild of a live site needed 14 actions instead of 36 and about a quarter of the page text, without using WebMCP: clear names and state did most of the work, and WebMCP tools complement the accessibility tree rather than replace it (code and report: https://github.com/IndrajeetPatil/zeiss-ui-sdk).
 - Never advertise a capability a site does not have. Personal, non-commercial sites rarely need anything beyond the trustworthy level.
-- Some checks depend on hosting: static hosts cannot set response headers or negotiate content; programmable edges can.
 
 ## Part 4: measure and iterate
 
 - Cloudflare's isitagentready.com and Vercel's is-agentic.com scan a URL, score it, and generate prompts for coding agents. The same site can score very differently on each, so read the findings rather than the number.
 - `npx is-agentic <domain>`, `@vercel/agent-readability`, and Lighthouse's experimental Agentic Browsing category (Chrome 150+) support scanning from the terminal and CI. The category checks agent accessibility, layout stability, `llms.txt`, Agentic Resource Discovery (ARD), and WebMCP; WebMCP audits require the Origin Trial. Scanner results do not certify compatibility: test representative agent tasks and measure success, wrong actions, latency, and token cost.
+- Even a well-built site cannot pass every check: some depend on hosting. Static hosts cannot set response headers or negotiate content; programmable edges can.
 
 ## Key takeaways
 
