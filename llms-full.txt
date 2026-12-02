@@ -13,8 +13,6 @@ Language: English
 
 AI agents are a new kind of user: they work best with text, pay for every token they read, and cannot answer interactive prompts (they can read screenshots and click, but products should not require it). This deck explains what products and websites need so that agents can operate and read them, and argues that most of it builds on established engineering, SEO, and accessibility practice.
 
-The shift has already happened: fewer than half of HTML page requests on Cloudflare come from a human, daily AI agent requests on Cloudflare grew by more than 1,700% in the year to September 2026, and on Mintlify-hosted docs agents made about twice as many requests as humans made page loads in August 2026.
-
 The talk assumes the audience knows what large language models and agents are. It is aimed at developers, product engineers, and site owners.
 
 ## Part 1: products agents can operate
@@ -35,6 +33,8 @@ The talk assumes the audience knows what large language models and agents are. I
 
 ## Part 3: websites agents can read
 
+- The agentic web has already arrived: fewer than half of HTML page requests on Cloudflare come from a human, daily AI agent requests on Cloudflare grew by more than 1,700% in the year to September 2026, and on Mintlify-hosted docs agents made about twice as many requests as humans made page loads in August 2026.
+- Most websites are not ready: among Cloudflare Radar's top 200,000 domains (April 2026), robots.txt is present on 78%, Content Signals on 4%, Markdown negotiation on 3.9%, and MCP Server Cards on fewer than 15 sites.
 - Machine visitors include search crawlers, training crawlers, user-directed fetchers, and browser agents. Each can be allowed or refused separately.
 - Participating in the agentic web is a choice; opting out is legitimate. robots.txt and Content Signals express preferences but do not enforce them; to refuse training, `Disallow` training crawlers by name and add Content Signals as an extra declaration.
 - SEO, accessibility, performance, and semantic HTML remain the foundation. Agents use the accessibility tree.
@@ -47,7 +47,6 @@ The talk assumes the audience knows what large language models and agents are. I
 
 - Cloudflare's isitagentready.com and Vercel's is-agentic.com scan a URL, score it, and generate prompts for coding agents. The same site can score very differently on each, so read the findings rather than the number.
 - `npx is-agentic <domain>`, `@vercel/agent-readability`, and Lighthouse's experimental Agentic Browsing category (Chrome 150+) support scanning from the terminal and CI. The category checks agent accessibility, layout stability, `llms.txt`, Agentic Resource Discovery (ARD), and WebMCP; WebMCP audits require the Origin Trial. Scanner results do not certify compatibility: test representative agent tasks and measure success, wrong actions, latency, and token cost.
-- Adoption is low: Cloudflare found robots.txt on 78% of top sites, Content Signals on 4%, and Markdown negotiation on 3.9%.
 
 ## Key takeaways
 
