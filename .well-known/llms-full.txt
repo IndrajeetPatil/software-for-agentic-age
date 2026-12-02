@@ -6,12 +6,14 @@ Canonical URL: https://www.indrapatil.com/software-for-agentic-age/
 Source: https://github.com/IndrajeetPatil/software-for-agentic-age/
 Licence: CC0 1.0 Universal (third-party images keep their own licences)
 Publication date: 2026-10-07
-Last updated: 2026-12-01
+Last updated: 2026-12-02
 Language: English
 
 ## Summary
 
 AI agents are a new kind of user: they work best with text, pay for every token they read, and cannot answer interactive prompts (they can read screenshots and click, but products should not require it). This deck explains what products and websites need so that agents can operate and read them, and argues that most of it builds on established engineering, SEO, and accessibility practice.
+
+The agentic age is upon us: in August 2026, fewer than half of HTML page requests on Cloudflare came from a human, and agents made about twice as many requests as humans made page loads on Mintlify-hosted docs (257 million against 131 million); on Black Friday 2026, agent spending on Stripe's Link wallet set a record, 95% higher than the Friday before.
 
 The talk assumes the audience knows what large language models and agents are. It is aimed at developers, product engineers, and site owners.
 
@@ -33,7 +35,7 @@ The talk assumes the audience knows what large language models and agents are. I
 
 ## Part 3: websites agents can read
 
-- The agentic web has already arrived: fewer than half of HTML page requests on Cloudflare come from a human, daily AI agent requests on Cloudflare grew by more than 1,700% in the year to September 2026, and on Mintlify-hosted docs agents made about twice as many requests as humans made page loads in August 2026.
+- The agentic web has already arrived: fewer than half of HTML page requests on Cloudflare come from a human, and daily AI agent requests on Cloudflare grew by more than 1,700% in the year to September 2026.
 - Most websites are not ready: among Cloudflare Radar's top 200,000 domains (April 2026), robots.txt is present on 78%, Content Signals on 4%, Markdown negotiation on 3.9%, and MCP Server Cards on fewer than 15 sites.
 - Machine visitors include search crawlers, training crawlers, user-directed fetchers, and browser agents. Each can be allowed or refused separately.
 - Participating in the agentic web is a choice; opting out is legitimate. robots.txt and Content Signals express preferences but do not enforce them; to refuse training, `Disallow` training crawlers by name and add Content Signals as an extra declaration.
