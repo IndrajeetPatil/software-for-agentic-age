@@ -117,7 +117,7 @@ Source: Cloudflare, [Introducing the Agent Readiness score](https://blog.cloudfl
 Why should this matter to you now? Because the shift has already happened. Cloudflare, which sits in front of roughly a fifth of the web, reports that fewer than half of the HTML page requests it sees now come from a human. Over the past year, daily requests from AI agents on its network grew by more than seventeen hundred per cent. Developer documentation shows the same pattern: on sites hosted by Mintlify, agents made about twice as many requests as people made page loads in August 2026. These measures count requests rather than people, so they are not like-for-like, but the direction is clear. But are our products ready for them? Cloudflare scanned the top two hundred thousand domains on its Radar ranking to find out. Most sites publish a robots file, a convention that dates back to the nineties. Very few go further. Only about four per cent declare how their content may be used by AI, fewer than four per cent can serve a clean Markdown version of a page to an agent, and fewer than fifteen sites advertise an MCP server that agents can discover. Demand from agents has grown quickly, but most products are still built only for people with browsers.
 :::
 
-## What you'll learn today
+## What we'll discuss today {#agenda}
 
 ::: {.grid-2}
 

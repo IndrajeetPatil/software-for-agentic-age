@@ -981,30 +981,30 @@
   margin-top: 0.35em;
 }
 
-.reveal .slides section#what-youll-learn-today > .grid-2 {
+.reveal .slides section#agenda > .grid-2 {
   gap: 0.8em;
   padding-block: 0.1em 0.3em;
 }
 
-.reveal .slides section#what-youll-learn-today .card {
+.reveal .slides section#agenda .card {
   padding: 0.45em 0.7em;
   font-size: 0.78em;
 }
 
-.reveal .slides section#what-youll-learn-today .card-title {
+.reveal .slides section#agenda .card-title {
   margin-bottom: 0.2em;
 }
 
-.reveal .slides section#what-youll-learn-today .card ul {
+.reveal .slides section#agenda .card ul {
   margin-top: 0.25em;
   margin-bottom: 0.15em;
 }
 
-.reveal .slides section#what-youll-learn-today .card li {
+.reveal .slides section#agenda .card li {
   margin-bottom: 0.2em;
 }
 
-.reveal .slides section#what-youll-learn-today > .callout-big {
+.reveal .slides section#agenda > .callout-big {
   margin-top: 0.25em;
   font-size: 0.9em;
 }
