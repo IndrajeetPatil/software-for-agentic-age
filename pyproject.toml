@@ -1,6 +1,6 @@
 [project]
 name = "software-for-agentic-age"
-version = "0.1.0"
+version = "1.0.0"
 description = "What it takes for software products and websites to work well with AI agents"
 readme = "README.md"
 requires-python = ">=3.15"
