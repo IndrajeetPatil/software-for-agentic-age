@@ -6,7 +6,7 @@ This presentation covers what it takes for software products and websites to wor
 
 - **Products agents can operate**: agent-friendly CLIs, stateless MCP servers (spec 2026-07-28), and how vendors expose both interfaces.
 - **Software packages agents can learn to use**: on-demand skills, `llms.txt`, Markdown docs, and Context7 indexing.
-- **Websites agents can read**: choosing whether to take part; robots.txt and Content Signals; `llms.txt` and Markdown for agents; structured data and trust signals; and WebMCP and agent-ready UI components, with a side-by-side video of two agents on a live site and a [ui-sdk rebuild](https://github.com/IndrajeetPatil/zeiss-ui-sdk), all on top of the SEO and accessibility basics that still matter.
+- **Websites agents can read**: choosing whether to take part; robots.txt and Content Signals; `llms.txt` and Markdown for agents; structured data and trust signals; and WebMCP and agent-ready UI components, with a side-by-side video of two agents on a live site and a [ui-sdk rebuild](https://github.com/IndrajeetPatil/zeiss-ui-sdk), all on top of the SEO, semantic HTML, and accessibility basics that still matter.
 - **Measuring readiness** with Cloudflare's [Is It Agent Ready?](https://isitagentready.com/) and Vercel's [Is Agentic](https://is-agentic.com/).
 
 The slides are available here:<br>
