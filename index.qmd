@@ -1688,7 +1688,7 @@ The next step is to measure what works. Auditing and real task execution can sho
 ::: {.column width="38%"}
 
 ::: {.callout-big}
-Scanners weigh checks differently and skip those that don't apply. **Read the findings, not just the number.**
+Scanners weigh checks differently and can't tell which ones fit your site. **You decide: read the findings, not just the number.**
 :::
 
 :::
@@ -1700,7 +1700,7 @@ Scanners use different criteria ([Is Agentic's methodology](https://is-agentic.c
 :::
 
 ::: {.notes}
-Automated scanners can check a site's discovery, readability, and operability signals. The same site can score differently across scanners because they use different criteria and weights. Use the findings to identify real issues instead of chasing a perfect score.
+Automated scanners can check a site's discovery, readability, and operability signals. The same site can score differently across scanners because they use different criteria and weights. A scanner cannot know what your site is for, so it cannot tell which checks matter to you. That judgement is yours: read each finding, decide whether it applies, and fix real issues instead of chasing a perfect score.
 :::
 
 ## From findings to fixes

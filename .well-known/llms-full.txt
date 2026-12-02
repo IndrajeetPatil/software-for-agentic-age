@@ -46,7 +46,7 @@ The talk assumes the audience knows what large language models and agents are. I
 
 ## Part 4: measure and iterate
 
-- Cloudflare's isitagentready.com and Vercel's is-agentic.com scan a URL, score it, and generate prompts for coding agents. They weigh checks differently and skip checks that don't apply, so the same site can score very differently on each; read the findings rather than the number.
+- Cloudflare's isitagentready.com and Vercel's is-agentic.com scan a URL, score it, and generate prompts for coding agents. They weigh checks differently, so the same site can score very differently on each, and they cannot tell which checks fit a given site; read the findings and decide which apply rather than chasing the number.
 - `npx is-agentic <domain>`, `@vercel/agent-readability`, and Lighthouse's experimental Agentic Browsing category (Chrome 150+) support scanning from the terminal and CI. The category checks agent accessibility, layout stability, `llms.txt`, Agentic Resource Discovery (ARD), and WebMCP; WebMCP audits require the Origin Trial. Scanner results do not certify compatibility: test representative agent tasks and measure success, wrong actions, latency, and token cost.
 - Even a well-built site cannot pass every check: some depend on hosting. Static hosts cannot set response headers or negotiate content; programmable edges can.
 
