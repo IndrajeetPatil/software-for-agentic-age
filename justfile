@@ -8,6 +8,7 @@ help:
     @echo "  just sync          - Alias for install"
     @echo "  just update        - Update Python dependencies"
     @echo "  just render        - Render the Quarto slides to HTML"
+    @echo "  just check-mirrors - Check .well-known mirrors match their root files"
     @echo "  just preview       - Start Quarto preview with live reload"
     @echo "  just open          - Alias for preview (live-reload dev server)"
     @echo "  just clean         - Remove generated files and caches"
@@ -31,9 +32,15 @@ update:
     uv sync --no-install-project
     @echo "All dependencies updated!"
 
-# Render slides
-render:
+# Render slides, after checking that the .well-known mirrors match their root files
+render: check-mirrors
     uv run quarto render index.qmd
+
+# Fail if a .well-known mirror differs from its root file
+check-mirrors:
+    @for f in .well-known/llms.txt .well-known/llms-full.txt; do \
+        cmp -s "$f" "$(basename "$f")" || { echo "$f differs from $(basename "$f"); copy the root file over it" >&2; exit 1; }; \
+    done
 
 # Preview with live reload
 preview:
