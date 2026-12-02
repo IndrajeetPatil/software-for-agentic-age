@@ -194,32 +194,6 @@ Hosts can defer MCP tool schemas and load them on demand: see Anthropic's [tool 
 There are three common entry points: an HTTP API, a command-line interface, and a Model Context Protocol server. Build the product capability once, then expose the interfaces that fit your users' agents.
 :::
 
-## Why not just the API?
-
-An agent *can* call raw HTTP, but every call costs it work and tokens.
-
-| Task | Raw API: the agent must… | CLI or MCP: the wrapper… |
-|------|--------------------------|--------------------------|
-| **Discover** | Read a large OpenAPI spec | Answers `--help` or lists tools on demand |
-| **Authenticate** | Manage tokens, headers, OAuth flows | Logs in once (`gh auth login`, host OAuth) |
-| **Call** | Build URLs, paginate, retry | Runs one command or tool call |
-| **Read results** | Wade through full JSON payloads | Returns only the fields it needs |
-| **Stay safe** | Hit any endpoint, including writes | Exposes scoped, confirmable actions |
-
-: {tbl-colwidths="[18,41,41]"}
-
-::: {.callout-big}
-The API is the **foundation**. CLI and MCP make it **cheap and safe** for an agent to use.
-:::
-
-::: {.source}
-Sources: Anthropic, [Writing effective tools for AI agents](https://www.anthropic.com/engineering/writing-tools-for-agents); Cloudflare, [Code Mode MCP](https://blog.cloudflare.com/code-mode-mcp/); Speakeasy, [Making your CLI agent-friendly](https://www.speakeasy.com/blog/engineering-agent-friendly-cli)
-:::
-
-::: {.notes}
-Agents can call an HTTP API directly, but they must first learn its shape, handle authentication, assemble requests, page through results, and read verbose responses, all inside a limited context window. A CLI or an MCP server packages that work into a few task-shaped actions with sensible defaults, compact output, and guardrails around risky operations. The API remains the source of truth; the wrappers make it practical for agents.
-:::
-
 ## A minimal agent-friendly CLI
 
 ::: {.panel-tabset}
@@ -718,6 +692,32 @@ Sources: [MCP tools: security considerations](https://modelcontextprotocol.io/sp
 
 ::: {.notes}
 These are guardrails to build into the CLI or MCP server itself, because the agents that call it act with a user's borrowed credentials. Accept narrowly scoped, short-lived tokens and default to read-only. Offer dry runs for writes and accept idempotency keys, so a retried request does not repeat its effect. Require an explicit flag or a confirmation before destructive actions, and identify agent traffic in your logs. Validate every input, and sanitise what your tools return, because returned text reaches the model and can carry instructions aimed at it.
+:::
+
+## Why not just the API?
+
+An agent *can* call raw HTTP, but every call costs it work and tokens.
+
+| Task | Raw API: the agent must… | CLI or MCP: the wrapper… |
+|------|--------------------------|--------------------------|
+| **Discover** | Read a large OpenAPI spec | Answers `--help` or lists tools on demand |
+| **Authenticate** | Manage tokens, headers, OAuth flows | Logs in once (`gh auth login`, host OAuth) |
+| **Call** | Build URLs, paginate, retry | Runs one command or tool call |
+| **Read results** | Wade through full JSON payloads | Returns only the fields it needs |
+| **Stay safe** | Hit any endpoint, including writes | Exposes scoped, confirmable actions |
+
+: {tbl-colwidths="[18,41,41]"}
+
+::: {.callout-big}
+The API is the **foundation**. CLI and MCP make it **cheap and safe** for an agent to use.
+:::
+
+::: {.source}
+Sources: Anthropic, [Writing effective tools for AI agents](https://www.anthropic.com/engineering/writing-tools-for-agents); Cloudflare, [Code Mode MCP](https://blog.cloudflare.com/code-mode-mcp/); Speakeasy, [Making your CLI agent-friendly](https://www.speakeasy.com/blog/engineering-agent-friendly-cli)
+:::
+
+::: {.notes}
+Agents can call an HTTP API directly, but they must first learn its shape, handle authentication, assemble requests, page through results, and read verbose responses, all inside a limited context window. A CLI or an MCP server packages that work into a few task-shaped actions with sensible defaults, compact output, and guardrails around risky operations. The API remains the source of truth; the wrappers make it practical for agents.
 :::
 
 # Make software packages agent-ready {background-color="#FFD600"}
