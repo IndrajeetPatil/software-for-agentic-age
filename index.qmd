@@ -1303,7 +1303,7 @@ Many fetchers never run JavaScript, so they see **nothing**.
 
 ::: {.card .green}
 ::: {.card-title}
-✅ Server-rendered page
+✅ SSR or static page
 :::
 
 ```{.html}
@@ -1327,11 +1327,11 @@ Pro plans have a $20 included credit
 ```
 
 ::: {.source}
-Source: Vercel, [Make your site readable by AI agents](https://vercel.com/kb/guide/make-your-site-readable-by-ai-agents). Output checked with [curl](https://curl.se/) on 30 Nov 2026.
+Sources: Vercel, [Make your site readable by AI agents](https://vercel.com/kb/guide/make-your-site-readable-by-ai-agents); web.dev, [Rendering on the Web](https://web.dev/articles/rendering-on-the-web) (SSR = server-side rendering). Output checked with [curl](https://curl.se/) on 30 Nov 2026.
 :::
 
 ::: {.notes}
-A readable page returns its actual content in the initial HTML. A successful response should contain the prices or article text that the visitor requested, rather than an empty placeholder that needs JavaScript to become useful.
+A readable page returns its actual content in the initial HTML, whether the server renders it on each request or a build step generates it ahead of time. A successful response should contain the prices or article text that the visitor requested, rather than an empty placeholder that needs JavaScript to become useful.
 :::
 
 ## Level 2: serve Markdown to agents
