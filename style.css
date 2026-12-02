@@ -943,22 +943,13 @@
 }
 
 /* Keep dense opening slides inside RevealJS's fixed-height slide canvas. */
-.reveal .slides section#agentic-web-arrived > .grid-3 {
+.reveal .slides section#agentic-web-arrived > .grid-2 {
   gap: 0.8em;
   padding-block: 0.1em 0.3em;
 }
 
 .reveal .slides section#agentic-web-arrived .card {
   padding-block: 0.4em;
-}
-
-.reveal .slides section#agentic-web-arrived .stat .num {
-  font-size: 1.65em;
-}
-
-.reveal .slides section#agentic-web-arrived .stat .label {
-  font-size: 0.44em;
-  line-height: 1.2;
 }
 
 .reveal .slides section#agentic-web-arrived > .fragment h3 {

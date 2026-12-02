@@ -69,6 +69,51 @@ Source code for these slides can be found [on GitHub](https://github.com/Indraje
 Welcome. This talk is about building software products and websites that AI agents can use on people's behalf. These users work through text, tools, and repeated actions. We will look at what helps them find information, operate a product, and understand the result.
 :::
 
+## Agentic age is upon us {#agentic-age}
+
+::: {.grid-3}
+
+::: {.card .pink .stat .tilt-l}
+::: {.tag}
+Aug 2026
+:::
+
+<span class="num">&lt; 50%</span>
+<span class="label">of HTML page requests on Cloudflare come from a human</span>
+:::
+
+::: {.card .amber .stat .tilt-r}
+::: {.tag}
+Aug 2026
+:::
+
+<span class="num">2 : 1</span>
+<span class="label">agent requests to human page loads on Mintlify-hosted docs</span>
+:::
+
+::: {.card .green .stat .tilt-l}
+::: {.tag}
+Black Friday 2026
+:::
+
+<span class="num">+95%</span>
+<span class="label">agent spending on Stripe's Link wallet vs the Friday before</span>
+:::
+
+:::
+
+::: {.callout-big}
+Agents already **read** your site, **study** your docs, and **shop** for your users.
+:::
+
+::: {.source}
+Sources: Cloudflare, [From ranking to recommended](https://blog.cloudflare.com/aeo/) (Aug 2026); Mintlify, [State of Knowledge 2026](https://www.mintlify.com/blog/the-state-of-knowledge-2026-highlights) (Aug 2026: 257M agent requests, 131M human page loads); Stripe chief economist Ernie Tedeschi, [agentic data update](https://x.com/ernietedeschi/status/2126761033972727947) (28 Nov 2026)
+:::
+
+::: {.notes}
+Three moments from this year show how quickly agents have arrived. In August, Cloudflare reported that fewer than half of the HTML page requests it sees now come from a human. That same month, on developer documentation hosted by Mintlify, agents made two hundred and fifty-seven million requests, about twice the hundred and thirty-one million page loads by people. And on Black Friday, AI agents had their biggest shopping day yet: Stripe reported that agent spending through its Link wallet was ninety-five per cent higher than the Friday before, and thirty-six per cent above the previous daily record. Stripe does not publish dollar totals, and agent shopping is still a small share of online sales, but the direction is clear. Agents already read our websites, study our documentation, and spend money on people's behalf.
+:::
+
 ## What we'll discuss today {#agenda}
 
 ::: {.grid-2}
@@ -990,7 +1035,7 @@ The web was built for people. Since the first web server at CERN, pages have bee
 
 ## The agentic web has already arrived {#agentic-web-arrived}
 
-::: {.grid-3}
+::: {.grid-2}
 
 ::: {.card .pink .stat .tilt-l}
 <span class="num">&lt; 50%</span>
@@ -1002,15 +1047,10 @@ The web was built for people. Since the first web server at CERN, pages have bee
 <span class="label">growth in daily AI agent requests on Cloudflare in one year</span>
 :::
 
-::: {.card .yellow .stat .tilt-l}
-<span class="num">2 : 1</span>
-<span class="label">agent requests to human page loads on Mintlify-hosted docs</span>
-:::
-
 :::
 
 ::: {.source}
-Sources: Cloudflare, [From ranking to recommended](https://blog.cloudflare.com/aeo/) (Aug 2026) and [The Internet has a second audience](https://blog.cloudflare.com/agentic-web/) (Sep 2026); Mintlify, [State of Knowledge 2026](https://www.mintlify.com/blog/the-state-of-knowledge-2026-highlights) (Aug 2026: 257M agent requests, 131M human page loads)
+Sources: Cloudflare, [From ranking to recommended](https://blog.cloudflare.com/aeo/) (Aug 2026) and [The Internet has a second audience](https://blog.cloudflare.com/agentic-web/) (Sep 2026)
 :::
 
 ::: {.fragment}
@@ -1033,7 +1073,7 @@ Source: Cloudflare, [Introducing the Agent Readiness score](https://blog.cloudfl
 :::
 
 ::: {.notes}
-How many of those visitors are agents already? More than you might think. Cloudflare, which sits in front of roughly a fifth of the web, reports that fewer than half of the HTML page requests it sees now come from a human. Over the past year, daily requests from AI agents on its network grew by more than seventeen hundred per cent. Developer documentation shows the same pattern: on sites hosted by Mintlify, agents made about twice as many requests as people made page loads in August 2026. These measures count requests rather than people, so they are not like-for-like, but the direction is clear. But are our websites ready for them? Cloudflare scanned the top two hundred thousand domains on its Radar ranking to find out. Most sites publish a robots file, a convention that dates back to the nineties. Very few go further. Only about four per cent declare how their content may be used by AI, fewer than four per cent can serve a clean Markdown version of a page to an agent, and fewer than fifteen sites advertise an MCP server that agents can discover. Demand from agents has grown quickly, but most websites are still built only for people with browsers.
+How many of those visitors are agents already? More than you might think. Cloudflare, which sits in front of roughly a fifth of the web, reports that fewer than half of the HTML page requests it sees now come from a human. Over the past year, daily requests from AI agents on its network grew by more than seventeen hundred per cent. But are our websites ready for them? Cloudflare scanned the top two hundred thousand domains on its Radar ranking to find out. Most sites publish a robots file, a convention that dates back to the nineties. Very few go further. Only about four per cent declare how their content may be used by AI, fewer than four per cent can serve a clean Markdown version of a page to an agent, and fewer than fifteen sites advertise an MCP server that agents can discover. Demand from agents has grown quickly, but most websites are still built only for people with browsers.
 :::
 
 ## Who are the machine visitors?
