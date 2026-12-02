@@ -463,6 +463,7 @@ The **Model Context Protocol** is an open, **stateless** standard for plugging <
 ```{mermaid}
 %%| eval: true
 %%| echo: false
+%%| fig-alt: "Flow diagram. Inside the agent host, the LLM talks to an MCP client, which calls server/discover, tools/list, and tools/call on an MCP server; the MCP server wraps the product API."
 %%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false, "padding": 16}, "themeVariables": {"fontFamily": "Space Grotesk, sans-serif", "fontSize": "20px"}}}%%
 flowchart LR
     subgraph Host["Agent host"]
