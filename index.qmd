@@ -993,46 +993,6 @@ Part 3 · The agentic web
 Now let’s turn from operating products to reading websites. An agent needs to discover a page, obtain its content, and understand what it can trust.
 :::
 
-## The web was built for people
-
-:::: {.columns .align-middle}
-
-::: {.column width="48%"}
-
-![](media/first-web-server.webp){.photo width="420" height="315" fig-alt="The NeXT computer used by Tim Berners-Lee as the first web server, on display at CERN"}
-
-::: {.credit}
-The first web server, CERN. Photo: [Coolcaesar](https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
-:::
-
-:::
-
-::: {.column width="52%"}
-
-::: {.card .cream .tilt-l}
-For decades, pages were made for **people**: eyes, a mouse, and a browser.
-:::
-
-::: {.card .pink .tilt-r}
-Now **agents** visit too: they fetch, parse, and click on someone's behalf.
-:::
-
-::: {.card .yellow}
-What served people **still serves agents**. They just need a little extra.
-:::
-
-:::
-
-::::
-
-::: {.source}
-Sources: Vercel, [Make your site readable by AI agents](https://vercel.com/kb/guide/make-your-site-readable-by-ai-agents); Google, [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)
-:::
-
-::: {.notes}
-The web was built for people. Since the first web server at CERN, pages have been designed for someone looking at a screen, using a mouse, in a browser that runs JavaScript. Today, software agents visit the same pages, fetching, parsing, and clicking on a person's behalf. The good news is that everything that made a site work well for people still matters for agents. Agents need a few extra things on top.
-:::
-
 ## The agentic web has already arrived {#agentic-web-arrived}
 
 ::: {.grid-2}
@@ -1072,8 +1032,12 @@ Source: Cloudflare, [Introducing the Agent Readiness score](https://blog.cloudfl
 :::
 :::
 
+::: {.callout-big .callout-compact .fragment}
+What served people **still serves agents**. They just need a little extra.
+:::
+
 ::: {.notes}
-How many of those visitors are agents already? More than you might think. Cloudflare, which sits in front of roughly a fifth of the web, reports that fewer than half of the HTML page requests it sees now come from a human. Over the past year, daily requests from AI agents on its network grew by more than seventeen hundred per cent. But are our websites ready for them? Cloudflare scanned the top two hundred thousand domains on its Radar ranking to find out. Most sites publish a robots file, a convention that dates back to the nineties. Very few go further. Only about four per cent declare how their content may be used by AI, fewer than four per cent can serve a clean Markdown version of a page to an agent, and fewer than fifteen sites advertise an MCP server that agents can discover. Demand from agents has grown quickly, but most websites are still built only for people with browsers.
+For decades, websites were built for people with a screen, a mouse, and a browser. Today, software agents visit the same pages on someone's behalf. How many of those visitors are agents already? More than you might think. Cloudflare, which sits in front of roughly a fifth of the web, reports that fewer than half of the HTML page requests it sees now come from a human. Over the past year, daily requests from AI agents on its network grew by more than seventeen hundred per cent. But are our websites ready for them? Cloudflare scanned the top two hundred thousand domains on its Radar ranking to find out. Most sites publish a robots file, a convention that dates back to the nineties. Very few go further. Only about four per cent declare how their content may be used by AI, fewer than four per cent can serve a clean Markdown version of a page to an agent, and fewer than fifteen sites advertise an MCP server that agents can discover. Demand from agents has grown quickly, but most websites are still built only for people with browsers. The good news is that everything that made a site work well for people still matters for agents. They just need a few extra things on top.
 :::
 
 ## Who are the machine visitors?
@@ -1968,7 +1932,6 @@ The resources on this slide provide the specifications, documentation, and pract
 
 | Slide | Image | Credit and licence |
 |-------|-------|--------------------|
-| The web was built for people | First web server at CERN | [Coolcaesar](https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), resized |
 | What is MCP? | Claude, Claude Code, Figma, React, and Tailwind CSS logos | [SVG Logos](https://github.com/gilbarbara/logos) by Gil Barbara, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/); trademarks of their owners |
 | Get indexed by Context7 | [context7.com](https://context7.com/) | Screenshot, Context7 (Upstash), 7 Oct 2026 |
 | Same journey, two builds | [zeiss.com](https://www.zeiss.com/) and a [ui-sdk rebuild](https://github.com/IndrajeetPatil/zeiss-ui-sdk) | Screen recording, author's experiment, 20 Nov 2026 |

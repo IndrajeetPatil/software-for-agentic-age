@@ -25,7 +25,6 @@ Third-party images keep their own licences; the [CC0](LICENSE) dedication covers
 
 | Image                                                        | Credit and licence                                                                                                                                                               |
 | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`media/first-web-server.webp`](media/first-web-server.webp) | First web server at CERN by [Coolcaesar](https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), resized |
 | [`media/three-ways-in.webp`](media/three-ways-in.webp)       | Original generated illustration; prompt in [`media/diagram-prompts.md`](media/diagram-prompts.md)                                                                             |
 | [`media/gh-cli-home.webp`](media/gh-cli-home.webp)           | Screenshot of [cli.github.com](https://cli.github.com/), captured 7 Oct 2026                                                                                                     |
 | [`media/context7-uv.webp`](media/context7-uv.webp)           | Screenshot of [context7.com/astral-sh/uv](https://context7.com/astral-sh/uv), captured 7 Oct 2026                                                                                |
