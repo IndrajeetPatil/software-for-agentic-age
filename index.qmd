@@ -183,7 +183,7 @@ Let’s start with products agents can operate: the interfaces through which the
 ::::
 
 ::: {.callout-big}
-Build a good API. Add a CLI or MCP where they fit.
+Build a good API. CLI and MCP make it **cheap and safe**.
 :::
 
 ::: {.source}
