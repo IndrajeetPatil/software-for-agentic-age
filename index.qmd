@@ -1665,43 +1665,35 @@ Part 4 · Tools
 The next step is to measure what works. Auditing and real task execution can show where an agent encounters friction and whether a change improves the experience.
 :::
 
-## Paste a URL, get a score
+## Paste a URL, get a score {#scanner-scores}
 
-:::: {.columns}
+:::: {.columns .align-middle}
 
-::: {.column width="50%"}
+::: {.column width="62%"}
 
-![](media/isitagentready-home.webp){.shot width="470" height="184" fig-alt="Screenshot of isitagentready.com asking Is Your Site Agent-Ready with a URL box and a Scan button"}
+![](media/isitagentready-home.webp){.shot width="580" height="227" fig-alt="Screenshot of isitagentready.com asking Is Your Site Agent-Ready with a URL box and a Scan button"}
 
 ::: {.credit}
 [isitagentready.com](https://isitagentready.com/) by Cloudflare, 7 Oct 2026
 :::
 
-::: {.card .cream}
-Discoverability, content, bot access, protocol discovery, and (unscored) commerce
-:::
-
-:::
-
-::: {.column width="50%"}
-
-![](media/is-agentic-home.webp){.shot width="470" height="184" fig-alt="Screenshot of is-agentic.com with the headline Score how agentic your site is and a URL box"}
+![](media/is-agentic-home.webp){.shot width="580" height="227" fig-alt="Screenshot of is-agentic.com with the headline Score how agentic your site is and a URL box"}
 
 ::: {.credit}
 [is-agentic.com](https://is-agentic.com/) by Vercel, 7 Oct 2026
 :::
 
-::: {.card .cream}
-Scored 0–100, skipping checks that don't apply, with a web UI, CLI, API **and** MCP server
+:::
+
+::: {.column width="38%"}
+
+::: {.callout-big}
+Scanners weigh checks differently and skip those that don't apply. **Read the findings, not just the number.**
 :::
 
 :::
 
 ::::
-
-::: {.callout-big}
-The same site can score differently. Read the findings, not just the number.
-:::
 
 ::: {.source}
 Scanners use different criteria ([Is Agentic's methodology](https://is-agentic.com/methodology); [Cloudflare checklist](https://isitagentready.com/)).
