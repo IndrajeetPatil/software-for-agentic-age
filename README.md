@@ -12,7 +12,7 @@ This presentation covers what it takes for software products and websites to wor
 The slides are available here:<br>
 <https://www.indrapatil.com/software-for-agentic-age/>
 
-<img src="media/social-media-card.webp" alt="Title slide: Building Software Products for the Agentic Age" width="600"/>
+<img src="media/social-media-card.png" alt="Title slide: Building Software Products for the Agentic Age" width="600"/>
 
 ## Running locally
 

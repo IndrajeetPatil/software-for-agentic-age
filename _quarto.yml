@@ -10,6 +10,6 @@ project:
     - llms-full.txt
     - .well-known/llms.txt
     - .well-known/llms-full.txt
-    - media/social-media-card.webp
+    - media/social-media-card.png
     - media/agent-journey-side-by-side.mp4
     - media/agent-journey-poster.webp

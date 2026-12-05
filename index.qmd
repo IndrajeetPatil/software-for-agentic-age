@@ -41,7 +41,7 @@ author-meta: "Indrajeet Patil"
 date-meta: "2026-12-02"
 lang: "en"
 dir: "ltr"
-image: "media/social-media-card.webp"
+image: "media/social-media-card.png"
 image-alt: "Title slide of a presentation about building software products for the agentic age"
 canonical-url: "https://www.indrapatil.com/software-for-agentic-age/"
 jupyter: python3
@@ -1828,17 +1828,7 @@ And happy building! 🤖
 
 ::: {.closing-note}
 
-Check out my other [slide decks](https://www.indrapatil.com/presentations/) on software development best practices
-
-:::
-
-::: {.closing-links}
-
-<a class="deck-icon-link" href="https://www.linkedin.com/in/indrajeet-patil-ph-d-397865174/" aria-label="LinkedIn"><span class="deck-icon deck-icon-brands-linkedin" aria-hidden="true"></span></a>
-&nbsp;&nbsp;
-<a class="deck-icon-link" href="https://github.com/IndrajeetPatil" aria-label="GitHub"><span class="deck-icon deck-icon-brands-github" aria-hidden="true"></span></a>
-&nbsp;&nbsp;
-<a class="deck-icon-link" href="mailto:patilindrajeet.science@gmail.com" aria-label="Email"><span class="deck-icon deck-icon-solid-envelope" aria-hidden="true"></span></a>
+Learn more about me and my work on [my website](https://www.indrapatil.com/), and explore [other presentations](https://www.indrapatil.com/presentations/) if you liked this one.
 
 :::
 
