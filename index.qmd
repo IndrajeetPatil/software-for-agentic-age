@@ -41,7 +41,7 @@ author-meta: "Indrajeet Patil"
 date-meta: "2026-12-02"
 lang: "en"
 dir: "ltr"
-image: "media/social-media-card.webp"
+image: "media/social-media-card.png"
 image-alt: "Title slide of a presentation about building software products for the agentic age"
 canonical-url: "https://www.indrapatil.com/software-for-agentic-age/"
 jupyter: python3
