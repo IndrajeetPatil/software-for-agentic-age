@@ -14,78 +14,36 @@ The slides are available here:<br>
 
 <img src="media/social-media-card.webp" alt="Title slide: Building Software Products for the Agentic Age" width="600"/>
 
-## Design
+## Running locally
 
-The visual design is inspired by [loot-drop.io](https://www.loot-drop.io/): a saturated yellow canvas, heavy ink outlines, hard offset shadows, tilted cards, and Space Grotesk / Space Mono type.
-Colours and fonts are defined once in [`_brand.yml`](_brand.yml) using Quarto's [brand.yml](https://quarto.org/docs/authoring/brand.html) support; [`style.css`](style.css) adds the component shapes.
-
-## Image credits
-
-Third-party images keep their own licences; the [CC0](LICENSE) dedication covers only the original content of this repository.
-
-| Image                                                        | Credit and licence                                                                                                                                                               |
-| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`media/three-ways-in.webp`](media/three-ways-in.webp)       | Original generated illustration; prompt in [`media/diagram-prompts.md`](media/diagram-prompts.md)                                                                             |
-| [`media/gh-cli-home.webp`](media/gh-cli-home.webp)           | Screenshot of [cli.github.com](https://cli.github.com/), captured 7 Oct 2026                                                                                                     |
-| [`media/context7-uv.webp`](media/context7-uv.webp)           | Screenshot of [context7.com/astral-sh/uv](https://context7.com/astral-sh/uv), captured 7 Oct 2026                                                                                |
-| `media/isitagentready-*.webp`                                | Screenshots of Cloudflare's [isitagentready.com](https://isitagentready.com/), captured 7 Oct 2026                                                                               |
-| `media/is-agentic-*.webp`                                    | Screenshots of Vercel's [is-agentic.com](https://is-agentic.com/), captured 7 Oct 2026                                                                                           |
-| `media/agent-journey-*`                                      | Screen recording of [zeiss.com](https://www.zeiss.com/) and a [ui-sdk rebuild](https://github.com/IndrajeetPatil/zeiss-ui-sdk), recorded 20 Nov 2026                             |
-| [`mermaid-icons.html`](mermaid-icons.html)                   | Claude, Claude Code, Figma, React, and Tailwind CSS logos from [SVG Logos](https://github.com/gilbarbara/logos) by Gil Barbara, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-
-Screenshots, recordings, and logos are used for commentary and remain the property of their owners; logos are trademarks of their owners.
-
-## Development
-
-This project uses Python 3.15 (see `.python-version`) with [uv](https://docs.astral.sh/uv/) for dependency management, [Quarto](https://quarto.org/) for rendering slides, and [just](https://github.com/casey/just) as a command runner.
-
-### Prerequisites
-
-```bash
-# Install just (macOS)
-brew install just
-```
-
-### Setup
+Install [uv](https://docs.astral.sh/uv/), [Quarto](https://quarto.org/), and [just](https://github.com/casey/just) (`brew install just` on macOS), then install the dependencies and preview the slides locally:
 
 ```bash
 just install
+just preview
 ```
 
-### Just Commands
+## Acknowledgements
 
-```bash
-just help     # Show all available commands
-just install  # Install Python dependencies and Quarto extensions
-just update   # Update Python dependencies
-just render   # Render slides to HTML
-just preview  # Start a live preview with auto-reload
-just open     # Alias for preview (live-reload dev server over localhost)
-just clean    # Remove generated files and caches
-just check    # Check the Quarto and Python setup
-just          # Install dependencies and start live-reload preview
-```
+The visual design is inspired by [loot-drop.io](https://www.loot-drop.io/): a saturated yellow canvas, heavy ink outlines, hard offset shadows, tilted cards, and Space Grotesk / Space Mono type. Colours and fonts are defined once in [`_brand.yml`](_brand.yml) using Quarto's [brand.yml](https://quarto.org/docs/authoring/brand.html) support; [`style.css`](style.css) adds the component shapes.
 
-### Accessibility
+### Image credits
 
-`just install` and the shared CI workflow install the latest
-[`quarto-revealjs-a11y`](https://github.com/mcanouil/quarto-revealjs-a11y) directly
-from upstream with `quarto add mcanouil/quarto-revealjs-a11y --no-prompt`.
-The extension handles browser zoom, slide isolation, focus indicators, link
-underlines, reduced motion, and screen-reader announcements. Run `just install`
-again after `just clean`, which removes installed extensions.
+| Image                                                  | Credit and licence                                                                                                                                                               |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`media/three-ways-in.webp`](media/three-ways-in.webp) | Original generated illustration; prompt in [`media/diagram-prompts.md`](media/diagram-prompts.md)                                                                                |
+| [`media/gh-cli-home.webp`](media/gh-cli-home.webp)     | Screenshot of [cli.github.com](https://cli.github.com/), captured 7 Oct 2026                                                                                                     |
+| [`media/context7-uv.webp`](media/context7-uv.webp)     | Screenshot of [context7.com/astral-sh/uv](https://context7.com/astral-sh/uv), captured 7 Oct 2026                                                                                |
+| `media/isitagentready-*.webp`                          | Screenshots of Cloudflare's [isitagentready.com](https://isitagentready.com/), captured 7 Oct 2026                                                                               |
+| `media/is-agentic-*.webp`                              | Screenshots of Vercel's [is-agentic.com](https://is-agentic.com/), captured 7 Oct 2026                                                                                           |
+| `media/agent-journey-*`                                | Screen recording of [zeiss.com](https://www.zeiss.com/) and a [ui-sdk rebuild](https://github.com/IndrajeetPatil/zeiss-ui-sdk), recorded 20 Nov 2026                             |
+| [`mermaid-icons.html`](mermaid-icons.html)             | Claude, Claude Code, Figma, React, and Tailwind CSS logos from [SVG Logos](https://github.com/gilbarbara/logos) by Gil Barbara, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
-The `accessibility.html` helper handles scrollable code, slide-menu focus,
-and vertical-slide semantics. The extension's slide-menu patch and accessibility
-settings panel are disabled because they introduce ARIA and contrast failures.
+Screenshots, recordings, and logos are used for commentary and remain the property of their owners; logos are trademarks of their owners.
 
-Use `just axe` to preview with the accessibility report. Check slides, fragments,
-and the menu in presentation and scroll views; the initial report does
-not exercise every state. Normal builds omit the axe checker.
+## Licence
 
-### Read aloud
-
-Requires Quarto 1.11.9 or newer. `just install` installs the [Read Aloud extension](https://github.com/IndrajeetPatil/quarto-read-aloud). Select the speaker icon to hear the current slide’s notes, or the stop icon to cancel. Changing slides also stops speech. Voice availability depends on your browser and operating system.
+Repository-authored material is released under the [CC0 1.0 Universal](LICENSE) licence. Third-party images, recordings, and logos keep their own licences and terms.
 
 ## Feedback
 
