@@ -1,6 +1,6 @@
 # Building Software Products for the Agentic Age
 
-[![Build and Deploy Presentation](https://github.com/IndrajeetPatil/software-for-agentic-age/actions/workflows/build-presentation.yaml/badge.svg)](https://github.com/IndrajeetPatil/software-for-agentic-age/actions/workflows/build-presentation.yaml)
+[![Build and Deploy Presentation](https://github.com/IndrajeetPatil/software-for-agentic-age/actions/workflows/build-presentation-python.yaml/badge.svg)](https://github.com/IndrajeetPatil/software-for-agentic-age/actions/workflows/build-presentation-python.yaml)
 
 This presentation covers what it takes for software products and websites to work well with AI agents:
 
