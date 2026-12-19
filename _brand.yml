@@ -36,11 +36,18 @@ typography:
   fonts:
     - family: Space Grotesk
       source: google
-      weight: [400, 500, 700]
+      weight:
+        - 400
+        - 500
+        - 700
     - family: Space Mono
       source: google
-      weight: [400, 700]
-      style: [normal, italic]
+      weight:
+        - 400
+        - 700
+      style:
+        - normal
+        - italic
   base:
     family: Space Grotesk
     line-height: 1.35

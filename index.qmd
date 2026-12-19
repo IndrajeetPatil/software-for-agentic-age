@@ -33,7 +33,17 @@ format:
 execute:
   echo: true
   eval: false
-keywords: ["ai-agents", "agentic-web", "mcp", "cli", "agent-skills", "package-documentation", "context7", "llms-txt", "webmcp", "software-engineering"]
+keywords:
+  - "ai-agents"
+  - "agentic-web"
+  - "mcp"
+  - "cli"
+  - "agent-skills"
+  - "package-documentation"
+  - "context7"
+  - "llms-txt"
+  - "webmcp"
+  - "software-engineering"
 description-meta: "How to help AI agents operate software, use package skills and docs, and navigate and trust websites through CLIs, MCP servers, and the agentic web."
 license: "CC0 1.0 Universal"
 pagetitle: "Building Software Products for the Agentic Age"
